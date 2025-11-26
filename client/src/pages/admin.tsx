@@ -70,10 +70,10 @@ function DeployV2Modal() {
       setTelegramId("");
       queryClient.invalidateQueries({ queryKey: ["/api/admin/bots"] });
       queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
-      toast({ title: "V2 Bot Deployed", description: "Bot V2 successfully activated" });
+      toast({ title: "✨ Berhasil!", description: "Bot V2 telah diaktifkan untuk pengguna" });
     },
     onError: (error: any) => {
-      toast({ title: "Failed", description: error.message || "Deployment failed", variant: "destructive" });
+      toast({ title: "❌ Gagal", description: error.message || "Deployment gagal", variant: "destructive" });
     },
   });
 
@@ -87,31 +87,34 @@ function DeployV2Modal() {
       <DialogTrigger asChild>
         <Button className="neon-glow-purple" size="lg" data-testid="button-deploy-v2-modal">
           <Crown className="h-4 w-4 mr-2" />
-          Deploy V2 Bot
+          Deploy Bot V2
         </Button>
       </DialogTrigger>
       <DialogContent className="glassmorphism border-primary/30">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Zap className="h-5 w-5 text-primary" />
-            Deploy V2 Python Bot
+            <Crown className="h-5 w-5 text-primary" />
+            Aktifkan Bot V2 Premium
           </DialogTitle>
+          <DialogDescription>
+            Masukkan ID pengguna, token bot, dan ID Telegram untuk mengaktifkan bot V2
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="v2-user-id">User ID</Label>
-            <Input id="v2-user-id" placeholder="Paste user ID" value={userId} onChange={(e) => setUserId(e.target.value)} required data-testid="input-v2-user-id" className="bg-input font-mono text-sm" />
+            <Label htmlFor="v2-user-id">ID Pengguna</Label>
+            <Input id="v2-user-id" placeholder="Salin ID pengguna dari tabel" value={userId} onChange={(e) => setUserId(e.target.value)} required data-testid="input-v2-user-id" className="bg-input font-mono text-sm" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="v2-bot-token">Bot Token</Label>
+            <Label htmlFor="v2-bot-token">Token Bot</Label>
             <Input id="v2-bot-token" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" value={botToken} onChange={(e) => setBotToken(e.target.value)} required data-testid="input-v2-bot-token" className="bg-input font-mono text-sm" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="v2-telegram-id">Bot Owner Telegram ID</Label>
+            <Label htmlFor="v2-telegram-id">ID Telegram Pemilik Bot</Label>
             <Input id="v2-telegram-id" placeholder="123456789" value={telegramId} onChange={(e) => setTelegramId(e.target.value)} required data-testid="input-v2-telegram-id" className="bg-input font-mono" />
           </div>
           <Button type="submit" className="w-full neon-glow-purple" disabled={deployMutation.isPending} data-testid="button-confirm-deploy-v2">
-            {deployMutation.isPending ? "Deploying..." : "Activate V2 Bot"}
+            {deployMutation.isPending ? "Sedang deploy..." : "Aktifkan V2"}
           </Button>
         </form>
       </DialogContent>
@@ -132,10 +135,10 @@ function UpgradeModal({ request, onSuccess }: { request: UpgradeRequest; onSucce
     onSuccess: () => {
       setOpen(false);
       onSuccess();
-      toast({ title: "User Upgraded", description: "V2 bot deployed successfully" });
+      toast({ title: "✨ Berhasil!", description: "Pengguna telah di-upgrade ke V2" });
     },
     onError: (error: any) => {
-      toast({ title: "Upgrade Failed", description: error.message || "Failed to upgrade user", variant: "destructive" });
+      toast({ title: "❌ Gagal", description: error.message || "Upgrade gagal", variant: "destructive" });
     },
   });
 
@@ -149,27 +152,30 @@ function UpgradeModal({ request, onSuccess }: { request: UpgradeRequest; onSucce
       <DialogTrigger asChild>
         <Button size="sm" className="neon-glow-purple" data-testid={`button-approve-${request.id}`}>
           <Check className="h-3 w-3 mr-1" />
-          Approve
+          Setujui
         </Button>
       </DialogTrigger>
       <DialogContent className="glassmorphism border-primary/30">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Crown className="h-5 w-5 text-primary" />
-            Upgrade User to V2
+            Upgrade Pengguna ke V2
           </DialogTitle>
+          <DialogDescription>
+            Deploy bot V2 untuk ID pengguna: {request.userId.slice(0, 8)}...
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="upgrade-bot-token">Bot Token</Label>
+            <Label htmlFor="upgrade-bot-token">Token Bot</Label>
             <Input id="upgrade-bot-token" placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz" value={botToken} onChange={(e) => setBotToken(e.target.value)} required data-testid="input-upgrade-bot-token" className="bg-input font-mono text-sm" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="upgrade-telegram-id">Owner Telegram ID</Label>
+            <Label htmlFor="upgrade-telegram-id">ID Telegram Pemilik</Label>
             <Input id="upgrade-telegram-id" placeholder="123456789" value={telegramId} onChange={(e) => setTelegramId(e.target.value)} required data-testid="input-upgrade-telegram-id" className="bg-input font-mono" />
           </div>
           <Button type="submit" className="w-full neon-glow-purple" disabled={upgradeMutation.isPending} data-testid="button-confirm-upgrade">
-            {upgradeMutation.isPending ? "Deploying V2..." : "Deploy V2 Bot"}
+            {upgradeMutation.isPending ? "Sedang deploy..." : "Deploy Bot V2"}
           </Button>
         </form>
       </DialogContent>
@@ -185,60 +191,62 @@ function DashboardOverview({ users, bots, requests, usersLoading }: any) {
   const pendingRequests = requests?.filter((r: UpgradeRequest) => r.status === "pending").length || 0;
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <LayoutDashboard className="h-8 w-8 text-primary" />
-          Dashboard
+    <div className="p-8 space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold flex items-center gap-3">
+          <div className="bg-primary/20 p-2 rounded-lg">
+            <LayoutDashboard className="h-8 w-8 text-primary" />
+          </div>
+          Dasbor Platform
         </h1>
-        <p className="text-muted-foreground">Platform overview</p>
+        <p className="text-muted-foreground text-lg">Pantau kesehatan dan statistik platform Anda</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card className="glassmorphism">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card className="glassmorphism hover-elevate border-primary/20">
           <CardContent className="flex items-center gap-4 p-6">
             <div className="bg-primary/20 p-3 rounded-lg">
               <Users className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Total Users</p>
-              <p className="text-2xl font-bold">{usersLoading ? "-" : totalUsers}</p>
+              <p className="text-sm text-muted-foreground font-medium">Total Pengguna</p>
+              <p className="text-3xl font-bold">{usersLoading ? "..." : totalUsers}</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="glassmorphism">
+        <Card className="glassmorphism hover-elevate border-secondary/20">
           <CardContent className="flex items-center gap-4 p-6">
             <div className="bg-secondary/20 p-3 rounded-lg">
               <Crown className="h-6 w-6 text-secondary" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Premium Users</p>
-              <p className="text-2xl font-bold text-secondary">{usersLoading ? "-" : premiumUsers}</p>
+              <p className="text-sm text-muted-foreground font-medium">Pengguna Premium</p>
+              <p className="text-3xl font-bold text-secondary">{usersLoading ? "..." : premiumUsers}</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="glassmorphism">
+        <Card className="glassmorphism hover-elevate border-green-500/20">
           <CardContent className="flex items-center gap-4 p-6">
             <div className="bg-green-500/20 p-3 rounded-lg">
               <Bot className="h-6 w-6 text-green-500" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Active Bots</p>
-              <p className="text-2xl font-bold text-green-400">{activeBots}/{totalBots}</p>
+              <p className="text-sm text-muted-foreground font-medium">Bot Aktif</p>
+              <p className="text-3xl font-bold text-green-400">{activeBots}/{totalBots}</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="glassmorphism">
+        <Card className="glassmorphism hover-elevate border-orange-500/20">
           <CardContent className="flex items-center gap-4 p-6">
             <div className="bg-orange-500/20 p-3 rounded-lg">
               <Zap className="h-6 w-6 text-orange-500" />
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">Pending Upgrades</p>
-              <p className="text-2xl font-bold text-orange-400">{pendingRequests}</p>
+              <p className="text-sm text-muted-foreground font-medium">Permintaan Pending</p>
+              <p className="text-3xl font-bold text-orange-400">{pendingRequests}</p>
             </div>
           </CardContent>
         </Card>
@@ -249,16 +257,17 @@ function DashboardOverview({ users, bots, requests, usersLoading }: any) {
 
 function UsersSection() {
   const { data: users, isLoading } = useQuery<UserType[]>({ queryKey: ["/api/admin/users"] });
-  const { toast } = useToast();
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Users className="h-8 w-8 text-primary" />
-          All Users
+    <div className="p-8 space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold flex items-center gap-3">
+          <div className="bg-primary/20 p-2 rounded-lg">
+            <Users className="h-8 w-8 text-primary" />
+          </div>
+          Kelola Pengguna
         </h1>
-        <p className="text-muted-foreground">Manage registered users</p>
+        <p className="text-muted-foreground text-lg">Lihat semua pengguna terdaftar di platform</p>
       </div>
 
       <Card className="glassmorphism">
@@ -269,33 +278,33 @@ function UsersSection() {
             <Table>
               <TableHeader>
                 <TableRow className="border-border hover:bg-transparent">
-                  <TableHead>User</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Telegram ID</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Created</TableHead>
+                  <TableHead className="font-semibold">Nama Pengguna</TableHead>
+                  <TableHead className="font-semibold">Email</TableHead>
+                  <TableHead className="font-semibold">ID Telegram</TableHead>
+                  <TableHead className="font-semibold">Status</TableHead>
+                  <TableHead className="font-semibold">Bergabung</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {users.map((user) => (
-                  <TableRow key={user.id} className="border-border" data-testid={`row-user-${user.id}`}>
+                  <TableRow key={user.id} className="border-border hover:bg-card/50 transition" data-testid={`row-user-${user.id}`}>
                     <TableCell className="font-medium">{user.username}</TableCell>
                     <TableCell className="font-mono text-sm">{user.email || "-"}</TableCell>
                     <TableCell className="font-mono text-sm">{user.telegramId || "-"}</TableCell>
                     <TableCell>
-                      <Badge variant={user.premium ? "default" : "secondary"}>
-                        {user.premium ? "Premium" : "Free"}
+                      <Badge variant={user.premium ? "default" : "secondary"} className="font-medium">
+                        {user.premium ? "🌟 Premium" : "Gratis"}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground text-sm">
-                      {new Date(user.createdAt).toLocaleDateString()}
+                      {new Date(user.createdAt).toLocaleDateString("id-ID")}
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           ) : (
-            <p className="text-center py-8 text-muted-foreground">No users found</p>
+            <p className="text-center py-12 text-muted-foreground">Belum ada pengguna</p>
           )}
         </CardContent>
       </Card>
@@ -311,7 +320,7 @@ function BotsSection() {
     mutationFn: async (botId: string) => await apiRequest("POST", `/api/admin/bot/${botId}/stop`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/bots"] });
-      toast({ title: "Bot Stopped" });
+      toast({ title: "✓ Bot dihentikan" });
     },
   });
 
@@ -319,18 +328,20 @@ function BotsSection() {
     mutationFn: async (botId: string) => await apiRequest("POST", `/api/admin/bot/${botId}/start`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/bots"] });
-      toast({ title: "Bot Started" });
+      toast({ title: "✓ Bot dijalankan" });
     },
   });
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Bot className="h-8 w-8 text-primary" />
-          All Bots
+    <div className="p-8 space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold flex items-center gap-3">
+          <div className="bg-primary/20 p-2 rounded-lg">
+            <Bot className="h-8 w-8 text-primary" />
+          </div>
+          Kelola Bot
         </h1>
-        <p className="text-muted-foreground">Manage deployed bots</p>
+        <p className="text-muted-foreground text-lg">Pantau dan kontrol semua bot yang sedang berjalan</p>
       </div>
 
       <Card className="glassmorphism">
@@ -341,19 +352,19 @@ function BotsSection() {
             <Table>
               <TableHeader>
                 <TableRow className="border-border hover:bg-transparent">
-                  <TableHead>Bot Name</TableHead>
-                  <TableHead>User ID</TableHead>
-                  <TableHead>Version</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Restarts</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead className="font-semibold">Nama Bot</TableHead>
+                  <TableHead className="font-semibold">ID Pengguna</TableHead>
+                  <TableHead className="font-semibold">Versi</TableHead>
+                  <TableHead className="font-semibold">Status</TableHead>
+                  <TableHead className="font-semibold">Restart</TableHead>
+                  <TableHead className="font-semibold">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {bots.map((bot) => (
-                  <TableRow key={bot.id} className="border-border" data-testid={`row-bot-${bot.id}`}>
+                  <TableRow key={bot.id} className="border-border hover:bg-card/50 transition" data-testid={`row-bot-${bot.id}`}>
                     <TableCell className="font-medium">{bot.botName}</TableCell>
-                    <TableCell className="font-mono text-xs">{bot.userId.slice(0, 8)}...</TableCell>
+                    <TableCell className="font-mono text-xs text-muted-foreground">{bot.userId.slice(0, 8)}...</TableCell>
                     <TableCell>
                       <Badge variant={bot.version === 2 ? "default" : "secondary"}>
                         V{bot.version}
@@ -364,21 +375,21 @@ function BotsSection() {
                         variant={bot.status === "running" ? "default" : bot.status === "error" ? "destructive" : "secondary"}
                         className={bot.status === "running" ? "bg-green-500/20 text-green-400 border-green-500/50" : ""}
                       >
-                        {bot.status}
+                        {bot.status === "running" ? "🟢 Berjalan" : bot.status === "error" ? "🔴 Error" : "⏸️ Terhenti"}
                       </Badge>
                     </TableCell>
-                    <TableCell className={bot.restartCount > 5 ? "text-orange-400" : ""}>
-                      {bot.restartCount}
+                    <TableCell className={bot.restartCount > 5 ? "text-orange-400 font-semibold" : ""}>
+                      {bot.restartCount}x
                     </TableCell>
                     <TableCell>
                       <div className="flex gap-2">
                         {bot.status === "running" ? (
-                          <Button size="sm" variant="outline" onClick={() => stopBotMutation.mutate(bot.id)} data-testid={`button-admin-stop-${bot.id}`}>
-                            <Square className="h-3 w-3" />
+                          <Button size="sm" variant="outline" onClick={() => stopBotMutation.mutate(bot.id)} data-testid={`button-admin-stop-${bot.id}`} title="Hentikan bot">
+                            <Square className="h-4 w-4" />
                           </Button>
                         ) : (
-                          <Button size="sm" onClick={() => startBotMutation.mutate(bot.id)} data-testid={`button-admin-start-${bot.id}`}>
-                            <Play className="h-3 w-3" />
+                          <Button size="sm" onClick={() => startBotMutation.mutate(bot.id)} data-testid={`button-admin-start-${bot.id}`} title="Jalankan bot">
+                            <Play className="h-4 w-4" />
                           </Button>
                         )}
                       </div>
@@ -388,7 +399,7 @@ function BotsSection() {
               </TableBody>
             </Table>
           ) : (
-            <p className="text-center py-8 text-muted-foreground">No bots found</p>
+            <p className="text-center py-12 text-muted-foreground">Belum ada bot</p>
           )}
         </CardContent>
       </Card>
@@ -398,19 +409,21 @@ function BotsSection() {
 
 function DeployV2Section() {
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Crown className="h-8 w-8 text-primary" />
-          Deploy V2 Bot
+    <div className="p-8 space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold flex items-center gap-3">
+          <div className="bg-primary/20 p-2 rounded-lg">
+            <Crown className="h-8 w-8 text-primary" />
+          </div>
+          Deploy Bot V2
         </h1>
-        <p className="text-muted-foreground">Activate premium V2 Python bot for users</p>
+        <p className="text-muted-foreground text-lg">Aktifkan bot premium V2 untuk pengguna</p>
       </div>
 
-      <Card className="glassmorphism max-w-2xl mx-auto">
+      <Card className="glassmorphism max-w-2xl">
         <CardHeader>
-          <CardTitle>Quick Deploy V2</CardTitle>
-          <CardDescription>Enter user ID, bot token, and Telegram ID</CardDescription>
+          <CardTitle>🚀 Aktifkan Bot V2 Premium</CardTitle>
+          <CardDescription>Masukkan informasi pengguna dan bot untuk deployment V2</CardDescription>
         </CardHeader>
         <CardContent>
           <DeployV2Modal />
@@ -428,18 +441,20 @@ function UpgradeRequestsSection() {
     mutationFn: async (requestId: string) => await apiRequest("POST", `/api/admin/upgrade_requests/${requestId}/reject`),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/admin/upgrade_requests"] });
-      toast({ title: "Request Rejected" });
+      toast({ title: "✓ Permintaan ditolak" });
     },
   });
 
   return (
-    <div className="p-6 space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Zap className="h-8 w-8 text-primary" />
-          Upgrade Requests
+    <div className="p-8 space-y-8">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-bold flex items-center gap-3">
+          <div className="bg-primary/20 p-2 rounded-lg">
+            <Zap className="h-8 w-8 text-primary" />
+          </div>
+          Permintaan Upgrade
         </h1>
-        <p className="text-muted-foreground">Manage V2 upgrade requests</p>
+        <p className="text-muted-foreground text-lg">Kelola permintaan upgrade V2 dari pengguna</p>
       </div>
 
       <Card className="glassmorphism">
@@ -450,28 +465,28 @@ function UpgradeRequestsSection() {
             <Table>
               <TableHeader>
                 <TableRow className="border-border hover:bg-transparent">
-                  <TableHead>Request ID</TableHead>
-                  <TableHead>User ID</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Requested</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead className="font-semibold">ID Permintaan</TableHead>
+                  <TableHead className="font-semibold">ID Pengguna</TableHead>
+                  <TableHead className="font-semibold">Status</TableHead>
+                  <TableHead className="font-semibold">Tanggal</TableHead>
+                  <TableHead className="font-semibold">Aksi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {requests.map((request) => (
-                  <TableRow key={request.id} className="border-border" data-testid={`row-request-${request.id}`}>
-                    <TableCell className="font-mono text-xs">{request.id.slice(0, 8)}...</TableCell>
-                    <TableCell className="font-mono text-xs">{request.userId.slice(0, 8)}...</TableCell>
+                  <TableRow key={request.id} className="border-border hover:bg-card/50 transition" data-testid={`row-request-${request.id}`}>
+                    <TableCell className="font-mono text-xs text-muted-foreground">{request.id.slice(0, 8)}...</TableCell>
+                    <TableCell className="font-mono text-xs text-muted-foreground">{request.userId.slice(0, 8)}...</TableCell>
                     <TableCell>
                       <Badge 
                         variant={request.status === "pending" ? "secondary" : request.status === "approved" ? "default" : "destructive"}
                         className={request.status === "pending" ? "bg-orange-500/20 text-orange-400 border-orange-500/50" : ""}
                       >
-                        {request.status}
+                        {request.status === "pending" ? "⏳ Menunggu" : request.status === "approved" ? "✓ Disetujui" : "✗ Ditolak"}
                       </Badge>
                     </TableCell>
                     <TableCell className="text-muted-foreground text-sm">
-                      {new Date(request.createdAt).toLocaleDateString()}
+                      {new Date(request.createdAt).toLocaleDateString("id-ID")}
                     </TableCell>
                     <TableCell>
                       {request.status === "pending" && (
@@ -489,8 +504,9 @@ function UpgradeRequestsSection() {
                             variant="outline" 
                             onClick={() => rejectMutation.mutate(request.id)}
                             data-testid={`button-reject-${request.id}`}
+                            title="Tolak permintaan"
                           >
-                            <X className="h-3 w-3" />
+                            <X className="h-4 w-4" />
                           </Button>
                         </div>
                       )}
@@ -500,7 +516,7 @@ function UpgradeRequestsSection() {
               </TableBody>
             </Table>
           ) : (
-            <p className="text-center py-8 text-muted-foreground">No upgrade requests</p>
+            <p className="text-center py-12 text-muted-foreground">Tidak ada permintaan upgrade</p>
           )}
         </CardContent>
       </Card>
@@ -523,20 +539,20 @@ function AdminPanel() {
   };
 
   const menuItems = [
-    { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { id: "users", label: "Users", icon: Users },
-    { id: "bots", label: "Bots", icon: Bot },
+    { id: "dashboard", label: "Dasbor", icon: LayoutDashboard },
+    { id: "users", label: "Pengguna", icon: Users },
+    { id: "bots", label: "Bot", icon: Bot },
     { id: "deploy-v2", label: "Deploy V2", icon: Crown },
-    { id: "upgrades", label: "Upgrade Requests", icon: Zap },
+    { id: "upgrades", label: "Upgrade", icon: Zap },
   ];
 
   return (
-    <SidebarProvider>
+    <SidebarProvider style={{ "--sidebar-width": "16rem" } as React.CSSProperties}>
       <div className="flex h-screen w-full">
-        <Sidebar>
+        <Sidebar className="border-r border-border">
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>Admin Panel</SidebarGroupLabel>
+              <SidebarGroupLabel className="text-lg font-bold py-3">🛡️ Admin Panel</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {menuItems.map((item) => (
@@ -545,8 +561,9 @@ function AdminPanel() {
                         onClick={() => setActiveSection(item.id)}
                         isActive={activeSection === item.id}
                         data-testid={`button-admin-menu-${item.id}`}
+                        className="text-base font-medium"
                       >
-                        <item.icon className="h-4 w-4" />
+                        <item.icon className="h-5 w-5" />
                         <span>{item.label}</span>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -555,13 +572,13 @@ function AdminPanel() {
               </SidebarGroupContent>
             </SidebarGroup>
 
-            <SidebarGroup className="mt-auto">
+            <SidebarGroup className="mt-auto border-t border-border pt-4">
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton onClick={handleLogout} data-testid="button-admin-logout">
-                      <LogOut className="h-4 w-4" />
-                      <span>Exit Admin</span>
+                    <SidebarMenuButton onClick={handleLogout} data-testid="button-admin-logout" className="text-base font-medium text-red-400 hover:text-red-500">
+                      <LogOut className="h-5 w-5" />
+                      <span>Keluar Admin</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
@@ -571,15 +588,15 @@ function AdminPanel() {
         </Sidebar>
 
         <div className="flex flex-col flex-1 overflow-hidden">
-          <header className="flex items-center gap-4 px-6 py-4 border-b border-border bg-card/50">
+          <header className="flex items-center gap-4 px-6 py-4 border-b border-border bg-card/50 backdrop-blur">
             <SidebarTrigger data-testid="button-admin-sidebar-toggle" />
             <div className="flex-1" />
-            <Badge variant="default" className="bg-red-500/20 text-red-400 border-red-500/50">
-              Admin Mode
+            <Badge variant="default" className="bg-red-500/20 text-red-400 border-red-500/50 text-sm font-semibold px-3 py-1">
+              🔐 Mode Admin
             </Badge>
           </header>
           
-          <main className="flex-1 overflow-auto">
+          <main className="flex-1 overflow-auto bg-gradient-to-br from-background via-background to-primary/5">
             {activeSection === "dashboard" && <DashboardOverview users={users} bots={bots} requests={requests} usersLoading={usersLoading} />}
             {activeSection === "users" && <UsersSection />}
             {activeSection === "bots" && <BotsSection />}
