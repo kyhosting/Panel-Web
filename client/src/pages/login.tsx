@@ -90,9 +90,9 @@ export default function Login() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-secondary">
                 <GitBranch className="h-4 w-4" />
-                <span className="font-semibold text-sm">Dual Version Support</span>
+                <span className="font-semibold text-sm">Dukungan Dual Version</span>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">V1 NodeJS gratis, upgrade ke V2 Python premium</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">Mulai dari V1 NodeJS gratis, upgrade ke V2 Python premium</p>
             </div>
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-secondary">
@@ -111,9 +111,9 @@ export default function Login() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-secondary">
                 <BarChart3 className="h-4 w-4" />
-                <span className="font-semibold text-sm">Full Control</span>
+                <span className="font-semibold text-sm">Kontrol Penuh</span>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Kelola, pantau, dan kontrol semua bot</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">Kelola, pantau, dan kontrol semua bot dengan mudah</p>
             </div>
           </div>
         </div>
@@ -195,7 +195,7 @@ export default function Login() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg mb-2">Dual Version Support</h3>
+                  <h3 className="font-bold text-lg mb-2">Dukungan Dual Version</h3>
                   <p className="text-sm text-muted-foreground">Mulai dari V1 NodeJS gratis, upgrade ke V2 Python premium kapan saja</p>
                 </div>
               </CardContent>
