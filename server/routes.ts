@@ -59,20 +59,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     })
   );
 
-  // Session timeout middleware - redirect to login if session invalid
-  app.use((req, res, next) => {
-    if (req.session.userId && !req.user) {
-      req.session.destroy((err) => {
-        if (!err) {
-          res.status(401).json({ message: "Session expired. Please login again." });
-        } else {
-          next();
-        }
-      });
-    } else {
-      next();
-    }
-  });
 
   // Initialize Passport
   app.use(passport.initialize());
