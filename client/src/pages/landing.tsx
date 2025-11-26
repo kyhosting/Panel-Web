@@ -158,7 +158,7 @@ export default function Landing() {
       )}
 
       {/* Hero Section with Neon Gradient */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+      <section className="relative py-8 flex items-center justify-center overflow-hidden">
         {/* Animated background gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 opacity-50" />
         <div className="absolute inset-0">
@@ -167,15 +167,13 @@ export default function Landing() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 text-center space-y-6 px-4 max-w-4xl mx-auto">
-          <div>
-            <h1 className="text-5xl sm:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-pulse leading-tight -mb-2">
-              KIFZLDEV BOT CLOUD
-            </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya - dari deployment otomatis sampai monitoring 24/7. Fokus ke logika bot, biarkan kami yang handle infrastructure.
-            </p>
-          </div>
+        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+          <h1 className="text-5xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-pulse leading-tight">
+            KIFZLDEV BOT CLOUD
+          </h1>
+          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed -mt-1">
+            Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya - dari deployment otomatis sampai monitoring 24/7. Fokus ke logika bot, biarkan kami yang handle infrastructure.
+          </p>
         </div>
       </section>
 
