@@ -113,6 +113,7 @@ class ProcessManager {
           
           // Install required packages
           const packages = [
+            "numpy==1.24.3",
             "python-telegram-bot==20.7",
             "vobject==0.9.6.1",
             "pandas==2.0.3",
@@ -120,7 +121,7 @@ class ProcessManager {
             "python-dateutil==2.8.2"
           ];
           
-          const installCmd = `${pipPath} install ${packages.join(" ")}`;
+          const installCmd = `${pipPath} install --no-cache-dir ${packages.join(" ")}`;
           const options = { cwd: folder, shell: "/bin/bash" as any, timeout: 180000 };
           
           console.log(`[V2] Installing packages: ${installCmd}`);
