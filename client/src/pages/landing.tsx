@@ -168,7 +168,7 @@ export default function Landing() {
 
         {/* Content */}
         <div className="relative z-10 text-center space-y-6 px-4 max-w-4xl mx-auto">
-          <div className="space-y-4">
+          <div className="space-y-1">
             <h1 className="text-5xl sm:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-pulse">
               KIFZLDEV BOT CLOUD
             </h1>
