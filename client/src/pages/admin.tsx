@@ -257,6 +257,12 @@ function DashboardOverview({ users, bots, requests, usersLoading }: any) {
 
 function UsersSection() {
   const { data: users, isLoading } = useQuery<UserType[]>({ queryKey: ["/api/admin/users"] });
+  const { toast } = useToast();
+
+  const copyUserId = (id: string) => {
+    navigator.clipboard.writeText(id);
+    toast({ title: "✓ Copied", description: "User ID copied to clipboard" });
+  };
 
   return (
     <div className="p-8 space-y-8">
@@ -275,36 +281,51 @@ function UsersSection() {
           {isLoading ? (
             <div className="space-y-2">{[1, 2, 3].map(i => <Skeleton key={i} className="h-12 w-full" />)}</div>
           ) : users && users.length > 0 ? (
-            <Table>
-              <TableHeader>
-                <TableRow className="border-border hover:bg-transparent">
-                  <TableHead className="font-semibold">ID Pengguna</TableHead>
-                  <TableHead className="font-semibold">Nama Pengguna</TableHead>
-                  <TableHead className="font-semibold">Email</TableHead>
-                  <TableHead className="font-semibold">ID Telegram</TableHead>
-                  <TableHead className="font-semibold">Status</TableHead>
-                  <TableHead className="font-semibold">Bergabung</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {users.map((user) => (
-                  <TableRow key={user.id} className="border-border hover:bg-card/50 transition" data-testid={`row-user-${user.id}`}>
-                    <TableCell className="font-mono text-xs text-primary font-semibold">{user.id.slice(0, 12)}...</TableCell>
-                    <TableCell className="font-medium">{user.username}</TableCell>
-                    <TableCell className="font-mono text-sm">{user.email || "-"}</TableCell>
-                    <TableCell className="font-mono text-sm">{user.telegramId || "-"}</TableCell>
-                    <TableCell>
-                      <Badge variant={user.premium ? "default" : "secondary"} className="font-medium">
-                        {user.premium ? "🌟 Premium" : "Gratis"}
-                      </Badge>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground text-sm">
-                      {new Date(user.createdAt).toLocaleDateString("id-ID")}
-                    </TableCell>
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-border hover:bg-transparent">
+                    <TableHead className="font-semibold">ID Pengguna</TableHead>
+                    <TableHead className="font-semibold">Nama Pengguna</TableHead>
+                    <TableHead className="font-semibold">Email</TableHead>
+                    <TableHead className="font-semibold">ID Telegram</TableHead>
+                    <TableHead className="font-semibold">Status</TableHead>
+                    <TableHead className="font-semibold">Bergabung</TableHead>
+                    <TableHead className="font-semibold text-center">Aksi</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                  {users.map((user) => (
+                    <TableRow key={user.id} className="border-border hover:bg-card/50 transition" data-testid={`row-user-${user.id}`}>
+                      <TableCell className="font-mono text-xs text-primary font-semibold break-all max-w-xs">{user.id}</TableCell>
+                      <TableCell className="font-medium">{user.username}</TableCell>
+                      <TableCell className="font-mono text-sm">{user.email || "-"}</TableCell>
+                      <TableCell className="font-mono text-sm">{user.telegramId || "-"}</TableCell>
+                      <TableCell>
+                        <Badge variant={user.premium ? "default" : "secondary"} className="font-medium">
+                          {user.premium ? "🌟 Premium" : "Gratis"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground text-sm">
+                        {new Date(user.createdAt).toLocaleDateString("id-ID")}
+                      </TableCell>
+                      <TableCell className="text-center">
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="h-8 w-8"
+                          onClick={() => copyUserId(user.id)}
+                          data-testid={`button-copy-user-id-${user.id}`}
+                          title="Copy User ID"
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
           ) : (
             <p className="text-center py-12 text-muted-foreground">Belum ada pengguna</p>
           )}
