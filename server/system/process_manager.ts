@@ -173,9 +173,13 @@ class ProcessManager {
       const wrapperScript = `#!/bin/bash
 set -e
 echo "[V2-Wrapper] Installing Python dependencies..."
-python3 -m pip install --upgrade pip -q 2>/dev/null || true
-python3 -m pip install --user python-telegram-bot==20.7 -q 2>/dev/null || true
-python3 -m pip install --user vobject==0.9.6.1 pandas==2.0.3 openpyxl==3.1.2 python-dateutil==2.8.2 -q 2>/dev/null || true
+python3 -m pip install --upgrade pip 2>&1 | grep -E "Successfully|already"
+echo "[V2-Wrapper] Installing python-telegram-bot==20.7..."
+python3 -m pip install --user python-telegram-bot==20.7 2>&1 | tail -5
+echo "[V2-Wrapper] Installing other dependencies..."
+python3 -m pip install --user vobject==0.9.6.1 pandas==2.0.3 openpyxl==3.1.2 python-dateutil==2.8.2 2>&1 | tail -5
+echo "[V2-Wrapper] Verifying telegram module..."
+python3 -c "import telegram; print('[V2-Wrapper] telegram module OK')"
 echo "[V2-Wrapper] Running bot with entry point: ${entryPoint}"
 export BOT_TOKEN="${botToken}"
 export TELEGRAM_BOT_TOKEN="${botToken}"
