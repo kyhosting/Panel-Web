@@ -95,12 +95,15 @@ function updateJsConfig(content: string, botToken: string, telegramId: string): 
     /token\s*[:=]\s*["'][^"']*["']/gi,
   ];
 
-  // Common patterns for owner/telegram ID
+  // Common patterns for owner/telegram ID (must be array with .includes())
   const ownerPatterns = [
+    /owner\s*[:=]\s*\[[^\]]*\]/gi,  // array format
+    /OWNER_ID\s*[:=]\s*\[[^\]]*\]/gi,
+    /TELEGRAM_ID\s*[:=]\s*\[[^\]]*\]/gi,
+    /owner\s*[:=]\s*["']?\d*["']?/gi,
     /OWNER_ID\s*[:=]\s*["']?\d*["']?/gi,
     /ownerId\s*[:=]\s*["']?\d*["']?/gi,
     /TELEGRAM_ID\s*[:=]\s*["']?\d*["']?/gi,
-    /owner\s*[:=]\s*["']?\d*["']?/gi,
     /ADMIN_ID\s*[:=]\s*["']?\d*["']?/gi,
   ];
 
@@ -118,7 +121,12 @@ function updateJsConfig(content: string, botToken: string, telegramId: string): 
     if (pattern.test(content)) {
       content = content.replace(pattern, (match) => {
         const key = match.split(/[:=]/)[0].trim();
-        return `${key}: "${telegramId}"`;
+        // Check if it's array format
+        if (match.includes("[")) {
+          return `${key}: ["${telegramId}"]`;
+        } else {
+          return `${key}: ["${telegramId}"]`;
+        }
       });
       break;
     }
@@ -208,15 +216,16 @@ function updateJsonConfig(content: string, botToken: string, telegramId: string)
   try {
     const config = JSON.parse(content);
     
-    // Try common key names
+    // Try common key names for token
     if ("botToken" in config) config.botToken = botToken;
     if ("token" in config) config.token = botToken;
     if ("BOT_TOKEN" in config) config.BOT_TOKEN = botToken;
     
-    if ("ownerId" in config) config.ownerId = telegramId;
-    if ("owner" in config) config.owner = telegramId;
-    if ("OWNER_ID" in config) config.OWNER_ID = telegramId;
-    if ("telegramId" in config) config.telegramId = telegramId;
+    // Owner/ID must be array for .includes() to work
+    if ("ownerId" in config) config.ownerId = [telegramId];
+    if ("owner" in config) config.owner = [telegramId];
+    if ("OWNER_ID" in config) config.OWNER_ID = [telegramId];
+    if ("telegramId" in config) config.telegramId = [telegramId];
     
     return JSON.stringify(config, null, 2);
   } catch {
@@ -231,7 +240,7 @@ function createJsConfig(botToken: string, telegramId: string): string {
   return `// KIFZLDEV BOT CLOUD - Auto-generated config
 module.exports = {
   BOT_TOKEN: "${botToken}",
-  OWNER_ID: "${telegramId}",
+  owner: ["${telegramId}"],
   PREFIX: ".",
 };
 `;
