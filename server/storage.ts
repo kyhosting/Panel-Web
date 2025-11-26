@@ -2,9 +2,11 @@ import {
   type User, type InsertUser,
   type Bot, type InsertBot,
   type OtpToken, type InsertOtpToken,
-  type UpgradeRequest, type InsertUpgradeRequest
+  type UpgradeRequest, type InsertUpgradeRequest,
+  users, bots, otpTokens, upgradeRequests
 } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { sql, eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/neon-http";
 
 export interface IStorage {
   // Users
@@ -36,156 +38,110 @@ export interface IStorage {
   updateUpgradeRequest(id: string, updates: Partial<UpgradeRequest>): Promise<UpgradeRequest | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private bots: Map<string, Bot>;
-  private otpTokens: Map<string, OtpToken>;
-  private upgradeRequests: Map<string, UpgradeRequest>;
+// Initialize Drizzle with PostgreSQL
+const db = drizzle(process.env.DATABASE_URL!);
 
-  constructor() {
-    this.users = new Map();
-    this.bots = new Map();
-    this.otpTokens = new Map();
-    this.upgradeRequests = new Map();
-  }
-
+export class PostgresStorage implements IStorage {
   // Users
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+    return result[0];
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.email === email);
+    const result = await db.select().from(users).where(eq(users.email, email)).limit(1);
+    return result[0];
   }
 
   async getUserByGoogleId(googleId: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.googleId === googleId);
+    const result = await db.select().from(users).where(eq(users.googleId, googleId)).limit(1);
+    return result[0];
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { 
-      ...insertUser, 
-      id,
-      email: insertUser.email ?? null,
-      telegramId: insertUser.telegramId ?? null,
-      googleId: insertUser.googleId ?? null,
-      premium: insertUser.premium ?? false,
-      createdAt: new Date()
-    };
-    this.users.set(id, user);
-    return user;
+    const result = await db.insert(users).values(insertUser).returning();
+    return result[0];
   }
 
   async updateUser(id: string, updates: Partial<User>): Promise<User | undefined> {
-    const user = this.users.get(id);
-    if (!user) return undefined;
-    const updated = { ...user, ...updates };
-    this.users.set(id, updated);
-    return updated;
+    const result = await db.update(users).set(updates).where(eq(users.id, id)).returning();
+    return result[0];
   }
 
   async getAllUsers(): Promise<User[]> {
-    return Array.from(this.users.values());
+    return await db.select().from(users);
   }
 
   // Bots
   async getBot(id: string): Promise<Bot | undefined> {
-    return this.bots.get(id);
+    const result = await db.select().from(bots).where(eq(bots.id, id)).limit(1);
+    return result[0];
   }
 
   async getBotsByUserId(userId: string): Promise<Bot[]> {
-    return Array.from(this.bots.values()).filter(bot => bot.userId === userId);
+    return await db.select().from(bots).where(eq(bots.userId, userId));
   }
 
   async getAllBots(): Promise<Bot[]> {
-    return Array.from(this.bots.values());
+    return await db.select().from(bots);
   }
 
   async createBot(insertBot: InsertBot): Promise<Bot> {
-    const id = randomUUID();
-    const bot: Bot = { 
-      ...insertBot, 
-      id,
-      version: insertBot.version ?? 1,
-      status: "stopped",
-      pid: null,
-      folderPath: null,
-      restartCount: 0,
-      lastStarted: null,
-      createdAt: new Date()
-    };
-    this.bots.set(id, bot);
-    return bot;
+    const result = await db.insert(bots).values(insertBot).returning();
+    return result[0];
   }
 
   async updateBot(id: string, updates: Partial<Bot>): Promise<Bot | undefined> {
-    const bot = this.bots.get(id);
-    if (!bot) return undefined;
-    const updated = { ...bot, ...updates };
-    this.bots.set(id, updated);
-    return updated;
+    const result = await db.update(bots).set(updates).where(eq(bots.id, id)).returning();
+    return result[0];
   }
 
   async deleteBot(id: string): Promise<boolean> {
-    return this.bots.delete(id);
+    const result = await db.delete(bots).where(eq(bots.id, id)).returning();
+    return result.length > 0;
   }
 
   // OTP Tokens
   async getOtpToken(email: string): Promise<OtpToken | undefined> {
-    return this.otpTokens.get(email);
+    const result = await db.select().from(otpTokens).where(eq(otpTokens.email, email)).limit(1);
+    return result[0];
   }
 
   async createOtpToken(insertToken: InsertOtpToken): Promise<OtpToken> {
-    const id = randomUUID();
-    const token: OtpToken = { 
-      ...insertToken, 
-      id,
-      createdAt: new Date()
-    };
-    this.otpTokens.set(insertToken.email, token);
-    return token;
+    const result = await db.insert(otpTokens).values(insertToken).returning();
+    return result[0];
   }
 
   async deleteOtpToken(email: string): Promise<boolean> {
-    return this.otpTokens.delete(email);
+    const result = await db.delete(otpTokens).where(eq(otpTokens.email, email)).returning();
+    return result.length > 0;
   }
 
   // Upgrade Requests
   async getUpgradeRequest(id: string): Promise<UpgradeRequest | undefined> {
-    return this.upgradeRequests.get(id);
+    const result = await db.select().from(upgradeRequests).where(eq(upgradeRequests.id, id)).limit(1);
+    return result[0];
   }
 
   async getUpgradeRequestByUserId(userId: string): Promise<UpgradeRequest | undefined> {
-    return Array.from(this.upgradeRequests.values()).find(
-      req => req.userId === userId && req.status === "pending"
-    );
+    const result = await db.select().from(upgradeRequests).where(eq(upgradeRequests.userId, userId)).limit(1);
+    return result[0];
   }
 
   async getAllUpgradeRequests(): Promise<UpgradeRequest[]> {
-    return Array.from(this.upgradeRequests.values());
+    return await db.select().from(upgradeRequests);
   }
 
   async createUpgradeRequest(insertRequest: InsertUpgradeRequest): Promise<UpgradeRequest> {
-    const id = randomUUID();
-    const request: UpgradeRequest = { 
-      ...insertRequest, 
-      id,
-      status: "pending",
-      processedAt: null,
-      createdAt: new Date()
-    };
-    this.upgradeRequests.set(id, request);
-    return request;
+    const result = await db.insert(upgradeRequests).values(insertRequest).returning();
+    return result[0];
   }
 
   async updateUpgradeRequest(id: string, updates: Partial<UpgradeRequest>): Promise<UpgradeRequest | undefined> {
-    const request = this.upgradeRequests.get(id);
-    if (!request) return undefined;
-    const updated = { ...request, ...updates };
-    this.upgradeRequests.set(id, updated);
-    return updated;
+    const result = await db.update(upgradeRequests).set(updates).where(eq(upgradeRequests.id, id)).returning();
+    return result[0];
   }
 }
 
-export const storage = new MemStorage();
+// Export storage instance
+export const storage: IStorage = new PostgresStorage();
