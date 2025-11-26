@@ -111,20 +111,20 @@ export default function Keamanan() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Semua data komunikasi dienkripsi menggunakan protokol TLS 1.3 dan SHA-256. Token bot dan kredensial pengguna disimpan dengan bcryptjs dengan salt rounds 10.
+                Kami memastikan setiap data Anda aman dengan enkripsi tingkat enterprise. Semua komunikasi dienkripsi menggunakan TLS 1.3, dan password disimpan dengan hashing bcryptjs yang super kuat.
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Enkripsi transport: TLS 1.3</span>
+                  <span><strong>Enkripsi Transport:</strong> Semua data dalam transit dilindungi TLS 1.3</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Hashing password: bcryptjs (salt 10)</span>
+                  <span><strong>Hashing Password:</strong> bcryptjs dengan salt 10 (super aman!)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Token API: JWT dengan secret key kuat</span>
+                  <span><strong>Token API:</strong> JWT dengan secret key yang tidak akan pernah bocor</span>
                 </li>
               </ul>
             </CardContent>
@@ -140,16 +140,16 @@ export default function Keamanan() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Kami menyediakan dua metode autentikasi aman: Google OAuth 2.0 dan Email OTP via Telegram.
+                Kami menawarkan dua cara login yang sama-sama aman dan mudah. Pilih yang paling nyaman untuk Anda!
               </p>
               <div className="space-y-3">
                 <div className="bg-primary/10 border-l-4 border-primary p-4 rounded">
-                  <h4 className="font-semibold text-primary mb-2">Google OAuth 2.0</h4>
-                  <p className="text-sm text-muted-foreground">Menggunakan protokol OAuth terbaru dengan verifikasi identity provider resmi Google.</p>
+                  <h4 className="font-semibold text-primary mb-2">✓ Login dengan Google</h4>
+                  <p className="text-sm text-muted-foreground">Pakai akun Google Anda langsung - aman, cepat, dan tidak perlu ingat password baru.</p>
                 </div>
                 <div className="bg-secondary/10 border-l-4 border-secondary p-4 rounded">
-                  <h4 className="font-semibold text-secondary mb-2">Email OTP via Telegram</h4>
-                  <p className="text-sm text-muted-foreground">Kode verifikasi 6 digit dikirim langsung ke Telegram Anda. Berlaku hanya 10 menit.</p>
+                  <h4 className="font-semibold text-secondary mb-2">✓ Login dengan Email OTP</h4>
+                  <p className="text-sm text-muted-foreground">Kami kirim kode 6 digit ke Telegram Anda. Hanya berlaku 10 menit, jadi pastikan segera digunakan!</p>
                 </div>
               </div>
             </CardContent>
@@ -165,24 +165,24 @@ export default function Keamanan() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Privasi Anda adalah prioritas utama kami. Semua data disimpan secara aman dan tidak pernah dibagikan kepada pihak ketiga.
+                Privasi Anda adalah yang terpenting bagi kami. Data Anda tidak akan pernah dibagikan ke pihak ketiga manapun, dan kami menjaganya dengan hati-hati.
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Database terisolasi dengan access control ketat</span>
+                  <span>Database terisolasi dengan akses super ketat</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Session timeout otomatis setelah 30 menit</span>
+                  <span>Session Anda otomatis logout setelah 30 menit untuk keamanan</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Audit logging untuk semua aktivitas admin</span>
+                  <span>Semua aktivitas admin dicatat untuk audit trail</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>GDPR compliant - hak untuk dihapus data</span>
+                  <span>Sesuai GDPR - Anda bisa minta hapus data kapan saja</span>
                 </li>
               </ul>
             </CardContent>
@@ -198,24 +198,24 @@ export default function Keamanan() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Setiap bot dijalankan dalam container terisolasi dengan resource limits yang ketat.
+                Setiap bot Anda berjalan di container tersendiri yang terisolasi. Artinya, bot Anda tidak akan mengganggu bot orang lain, dan sebaliknya.
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <AlertCircle className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Process isolation: setiap bot = process terpisah</span>
+                  <span>Setiap bot = process terpisah yang terisolasi</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <AlertCircle className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Memory limit: maksimal 256MB per bot</span>
+                  <span>Memory limit 256MB per bot (cukup untuk bot production)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <AlertCircle className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>File system sandbox: akses terbatas ke /tmp</span>
+                  <span>File system sandbox - akses file aman dan terbatas</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <AlertCircle className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Restart otomatis jika crash atau hang</span>
+                  <span>Jika bot crash, kami auto-restart tanpa notifikasi panjang</span>
                 </li>
               </ul>
             </CardContent>
@@ -231,20 +231,20 @@ export default function Keamanan() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Sistem kami dimonitor 24/7 dengan alert real-time untuk potensi ancaman keamanan.
+                Tim kami selalu siaga untuk menjaga keamanan platform. Sistem kami dimonitor 24/7 dan langsung bertindak jika ada potensi ancaman.
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Real-time threat detection & prevention</span>
+                  <span>Deteksi ancaman real-time dengan AI & manual review</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Rate limiting untuk API endpoints</span>
+                  <span>Rate limiting untuk API - mencegah abuse</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>DDoS protection dengan rate limiting</span>
+                  <span>DDoS protection yang responsif dan adaptif</span>
                 </li>
               </ul>
             </CardContent>
@@ -254,7 +254,7 @@ export default function Keamanan() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6 text-center text-muted-foreground">
-        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2024 - Keamanan Data Terjamin</p>
+        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2024 - Dikembangkan oleh DEVELOPER KIFZLDEV dengan ❤️</p>
       </footer>
     </div>
   );
