@@ -91,51 +91,73 @@ class ProcessManager {
         });
       });
     } else {
-      // Install pip dependencies for V2 - using --user flag for proper installation
+      // V2: Create virtual environment and install dependencies
       return new Promise((resolve, reject) => {
-        // Check for requirements file (with or without 's')
-        let reqFile = "requirements.txt";
-        if (fs.existsSync(path.join(folder, "requirement.txt"))) {
-          reqFile = "requirement.txt";
-        }
+        console.log(`[V2] Creating virtual environment in ${folder}`);
+        const venvPath = path.join(folder, "venv");
 
-        // Check if requirements file exists
-        const reqFilePath = path.join(folder, reqFile);
-        if (!fs.existsSync(reqFilePath)) {
-          console.log(`[V2] No requirements file found, skipping pip install`);
-          resolve();
-          return;
-        }
-
-        // Use python3 -m pip with --user flag to install to user site-packages
-        const command = `python3 -m pip install --user -r ${reqFile}`;
-        const timeout = 180000; // 3 min for pip
-        const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
-
-        console.log(`[V2] Installing Python dependencies: ${command} in ${folder}`);
-
-        const proc = exec(command, options, (error: any, stdout: any, stderr: any) => {
+        // Create venv
+        const createVenvCmd = `python3 -m venv ${venvPath}`;
+        exec(createVenvCmd, { cwd: folder, timeout: 60000 }, (error: any) => {
           if (error) {
-            // Log error but continue - dependencies might still be available globally
-            console.warn(`[V2] Pip install warning (may still work): ${error.message}`);
-            if (stderr) console.warn(`[V2] STDERR: ${stderr}`);
-            console.log(`[V2] Continuing with bot startup...`);
-            resolve();
+            console.error(`[V2] Failed to create venv: ${error.message}`);
+            reject(new Error(`Virtual environment creation failed: ${error.message}`));
             return;
           }
-          console.log(`[V2] Dependencies installed successfully for ${folder}`);
-          if (stdout) console.log(`[V2] Install output: ${stdout.slice(0, 500)}`);
-          resolve();
-        });
 
-        // Log output in real time
-        proc.stdout?.on("data", (data) => {
-          const output = data.toString().trim();
-          if (output) console.log(`[V2] Install: ${output}`);
-        });
-        proc.stderr?.on("data", (data) => {
-          const output = data.toString().trim();
-          if (output) console.log(`[V2] Install: ${output}`);
+          console.log(`[V2] Virtual environment created. Installing dependencies...`);
+          
+          // Install dependencies in venv
+          const pipPath = path.join(venvPath, "bin", "pip");
+          const pythonPath = path.join(venvPath, "bin", "python3");
+          
+          // Install required packages
+          const packages = [
+            "python-telegram-bot==20.7",
+            "vobject==0.9.6.1",
+            "pandas==2.0.3",
+            "openpyxl==3.1.2",
+            "python-dateutil==2.8.2"
+          ];
+          
+          const installCmd = `${pipPath} install ${packages.join(" ")}`;
+          const options = { cwd: folder, shell: "/bin/bash" as any, timeout: 180000 };
+          
+          console.log(`[V2] Installing packages: ${installCmd}`);
+          
+          const proc = exec(installCmd, options, (error: any, stdout: any, stderr: any) => {
+            if (error) {
+              console.error(`[V2] Package install error: ${error.message}`);
+              console.error(`[V2] STDERR: ${stderr}`);
+              reject(new Error(`Package installation failed: ${error.message}`));
+              return;
+            }
+            
+            console.log(`[V2] Dependencies installed successfully in virtual environment`);
+            if (stdout) console.log(`[V2] Install output: ${stdout.slice(0, 300)}`);
+            
+            // Verify telegram module
+            const verifyCmd = `${pythonPath} -c "import telegram; print('Telegram module OK')"`;
+            exec(verifyCmd, { cwd: folder }, (error: any, stdout: any) => {
+              if (error) {
+                console.error(`[V2] Verification failed: ${error.message}`);
+                reject(new Error(`Telegram module verification failed: ${error.message}`));
+                return;
+              }
+              console.log(`[V2] ${stdout.trim()}`);
+              resolve();
+            });
+          });
+
+          // Log output in real time
+          proc.stdout?.on("data", (data) => {
+            const output = data.toString().trim();
+            if (output && !output.includes("Collecting")) console.log(`[V2] Install: ${output}`);
+          });
+          proc.stderr?.on("data", (data) => {
+            const output = data.toString().trim();
+            if (output) console.log(`[V2] Install: ${output}`);
+          });
         });
       });
     }
@@ -168,28 +190,7 @@ class ProcessManager {
       throw new Error(`No entry point found in ${folder}. Available files: ${fs.readdirSync(folder).join(", ")}`);
     }
 
-    // For V2, create a wrapper script that installs deps then runs bot
-    if (version === 2) {
-      const wrapperScript = `#!/bin/bash
-set -e
-echo "[V2-Wrapper] Installing Python dependencies..."
-python3 -m pip install --upgrade pip 2>&1 | grep -E "Successfully|already"
-echo "[V2-Wrapper] Installing python-telegram-bot==20.7..."
-python3 -m pip install --user python-telegram-bot==20.7 2>&1 | tail -5
-echo "[V2-Wrapper] Installing other dependencies..."
-python3 -m pip install --user vobject==0.9.6.1 pandas==2.0.3 openpyxl==3.1.2 python-dateutil==2.8.2 2>&1 | tail -5
-echo "[V2-Wrapper] Verifying telegram module..."
-python3 -c "import telegram; print('[V2-Wrapper] telegram module OK')"
-echo "[V2-Wrapper] Running bot with entry point: ${entryPoint}"
-export BOT_TOKEN="${botToken}"
-export TELEGRAM_BOT_TOKEN="${botToken}"
-python3 "${entryPoint}"
-`;
-      const wrapperPath = path.join(folder, ".bot-wrapper.sh");
-      fs.writeFileSync(wrapperPath, wrapperScript, { mode: 0o755 });
-      console.log(`[V2] Created wrapper script at ${wrapperPath}`);
-    }
-
+    // Determine command and args based on version
     let command: string;
     let args: string[];
 
@@ -197,8 +198,10 @@ python3 "${entryPoint}"
       command = "node";
       args = [entryPoint];
     } else {
-      command = "bash";
-      args = [".bot-wrapper.sh"];
+      // V2: Use venv Python interpreter
+      const venvPythonPath = path.join(folder, "venv", "bin", "python3");
+      command = venvPythonPath;
+      args = [entryPoint];
     }
 
     console.log(`[${version === 1 ? "V1" : "V2"}] Starting bot ${botId}: ${command} ${args.join(" ")} in ${folder}`);
