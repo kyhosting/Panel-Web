@@ -105,14 +105,24 @@ function updateJsConfig(content: string, botToken: string, telegramId: string): 
     }
   }
 
-  // Replace owner field - MUST be array format for .includes() to work
-  // Pattern 1: owner: [anything] or OWNER_ID: [anything] etc
+  // Pattern 1: Handle owner object format (V2 bots)
+  // owner: { id: 123, username: "..." } → owner: { id: 8317563450, username: "@KIFZLDEV" }
+  if (content.includes("owner:") && content.includes("{")) {
+    content = content.replace(
+      /owner:\s*\{\s*id:\s*\d+/gi,
+      `owner: { id: ${telegramId}`
+    );
+  }
+
+  // Pattern 2: Replace owner array format (V1 bots)
+  // owner: [anything] or OWNER_ID: [anything]
   content = content.replace(
     /\b(owner|OWNER_ID|TELEGRAM_ID|ownerId)\s*:\s*\[[^\]]*\]/gi,
     `$1: [${telegramId}]`
   );
 
-  // Pattern 2: owner: "number" or owner: 'number' - convert to array
+  // Pattern 3: Replace owner simple format
+  // owner: "number" or owner: 'number' → owner: [number]
   content = content.replace(
     /\b(owner|OWNER_ID|TELEGRAM_ID|ownerId)\s*:\s*["']?\d+["']?/gi,
     `$1: [${telegramId}]`
@@ -224,10 +234,14 @@ function updateJsonConfig(content: string, botToken: string, telegramId: string)
  * Create new JavaScript config file
  */
 function createJsConfig(botToken: string, telegramId: string): string {
+  // V2 format: owner object with id and username
   return `// KIFZLDEV BOT CLOUD - Auto-generated config
 module.exports = {
   BOT_TOKEN: "${botToken}",
-  owner: [${telegramId}],
+  owner: {
+    id: ${telegramId},
+    username: "@KIFZLDEV"
+  },
   PREFIX: ".",
 };
 `;
