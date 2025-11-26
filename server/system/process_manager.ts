@@ -91,9 +91,42 @@ class ProcessManager {
         });
       });
     } else {
-      // Skip pip dependencies for V2 (Python not available in this environment)
-      console.log(`[V2] Skipping dependency installation (Python environment not available)`);
-      return Promise.resolve();
+      // Install pip dependencies for V2
+      return new Promise((resolve, reject) => {
+        // Check for requirements file (with or without 's')
+        let reqFile = "requirements.txt";
+        if (fs.existsSync(path.join(folder, "requirement.txt"))) {
+          reqFile = "requirement.txt";
+        }
+
+        const command = `pip install -r ${reqFile}`;
+        const timeout = 180000; // 3 min for pip
+        const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
+
+        console.log(`[V2] Installing Python dependencies: ${command} in ${folder}`);
+
+        const proc = exec(command, options, (error: any, stdout: any, stderr: any) => {
+          if (error) {
+            console.error(`[V2] Install error: ${error.message}`);
+            console.error(`[V2] STDERR: ${stderr}`);
+            // Don't reject - continue anyway in case requirements file doesn't exist
+            console.log(`[V2] Continuing despite pip install error (may not have requirements file)`);
+            resolve();
+            return;
+          }
+          console.log(`[V2] Dependencies installed successfully for ${folder}`);
+          if (stdout) console.log(`[V2] Install output: ${stdout.slice(0, 200)}`);
+          resolve();
+        });
+
+        // Log output in real time
+        proc.stdout?.on("data", (data) => {
+          console.log(`[V2] Install: ${data.toString().trim()}`);
+        });
+        proc.stderr?.on("data", (data) => {
+          console.log(`[V2] Install: ${data.toString().trim()}`);
+        });
+      });
     }
   }
 
