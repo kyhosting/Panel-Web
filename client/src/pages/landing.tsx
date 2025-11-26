@@ -178,17 +178,17 @@ export default function Landing() {
             KIFZLDEV<br/>BOT CLOUD
           </h1>
           
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-8">
+          <p className="text-xl sm:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-8">
             Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya—dari deployment otomatis sampai monitoring 24/7.
           </p>
           
           <div className="flex flex-col items-center gap-4">
             <div className="flex items-center gap-3">
               <div className="h-0.5 w-12 bg-gradient-to-r from-primary/0 to-primary/50" />
-              <span className="text-lg sm:text-xl text-muted-foreground font-medium">Klik menu ⋮ di atas untuk login</span>
+              <span className="text-xl sm:text-2xl text-muted-foreground font-medium">Klik menu ⋮ di atas untuk login</span>
               <div className="h-0.5 w-12 bg-gradient-to-l from-primary/0 to-primary/50" />
             </div>
-            <div className="text-base text-muted-foreground/70 max-w-sm">
+            <div className="text-lg sm:text-xl text-muted-foreground/70 max-w-sm">
               Atau scroll ke bawah untuk lihat fitur-fitur platform kami
             </div>
           </div>
@@ -200,10 +200,10 @@ export default function Landing() {
         <div className="space-y-2">
           {/* Intro */}
           <div className="text-center space-y-1">
-            <h2 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+            <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
               ✨ Kenapa Developer Pilih KIFZLDEV BOT CLOUD?
             </h2>
-            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
               Kami bikin semua hal yang biasanya bikin stress jadi super mudah. Deployment, security, monitoring - semuanya sudah kami handle untuk Anda.
             </p>
           </div>
@@ -214,8 +214,8 @@ export default function Landing() {
             <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
               <Zap className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-sm mb-0.5">⚡ Deploy Bot dalam Detik, Bukan Jam</h3>
-                <p className="text-sm text-muted-foreground leading-snug">Cukup klik "Buat Bot", masukkan token, dan deploy otomatis. Repository di-clone, dependencies ter-install, bot jalan. Detik, bukan jam.</p>
+                <h3 className="font-semibold text-lg mb-0.5">⚡ Deploy Bot dalam Detik, Bukan Jam</h3>
+                <p className="text-base text-muted-foreground leading-snug">Cukup klik "Buat Bot", masukkan token, dan deploy otomatis. Repository di-clone, dependencies ter-install, bot jalan. Detik, bukan jam.</p>
               </div>
             </div>
 
@@ -223,8 +223,8 @@ export default function Landing() {
             <div className="flex gap-3 p-3 rounded-lg border border-secondary/30 glassmorphism hover:border-secondary/60 transition">
               <Server className="h-6 w-6 text-secondary flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-sm mb-0.5">🎯 Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
-                <p className="text-sm text-muted-foreground leading-snug">V1 gratis sudah powerful. Bot berkembang? Upgrade ke V2 Python. Tinggal request, kami approve, selesai. Fleksibel sesuai kebutuhan.</p>
+                <h3 className="font-semibold text-lg mb-0.5">🎯 Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
+                <p className="text-base text-muted-foreground leading-snug">V1 gratis sudah powerful. Bot berkembang? Upgrade ke V2 Python. Tinggal request, kami approve, selesai. Fleksibel sesuai kebutuhan.</p>
               </div>
             </div>
 
@@ -232,8 +232,8 @@ export default function Landing() {
             <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
               <Shield className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-sm mb-0.5">🔒 Security Bukan Sekedar Fitur, Tapi Standar</h3>
-                <p className="text-sm text-muted-foreground leading-snug">Bot terisolasi di container terpisah. Enkripsi end-to-end, password di-hash enterprise, monitoring 24/7. Sudah aman dari awal.</p>
+                <h3 className="font-semibold text-lg mb-0.5">🔒 Security Bukan Sekedar Fitur, Tapi Standar</h3>
+                <p className="text-base text-muted-foreground leading-snug">Bot terisolasi di container terpisah. Enkripsi end-to-end, password di-hash enterprise, monitoring 24/7. Sudah aman dari awal.</p>
               </div>
             </div>
 
@@ -241,8 +241,8 @@ export default function Landing() {
             <div className="flex gap-3 p-3 rounded-lg border border-secondary/30 glassmorphism hover:border-secondary/60 transition">
               <Cpu className="h-6 w-6 text-secondary flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-sm mb-0.5">🔄 Bot Crash? Auto-Restart dalam Detik</h3>
-                <p className="text-sm text-muted-foreground leading-snug">Bot crash, sistem auto-detect dan restart. Anda fokus, bot tetap running. Dashboard selalu ada untuk cek history dan error log.</p>
+                <h3 className="font-semibold text-lg mb-0.5">🔄 Bot Crash? Auto-Restart dalam Detik</h3>
+                <p className="text-base text-muted-foreground leading-snug">Bot crash, sistem auto-detect dan restart. Anda fokus, bot tetap running. Dashboard selalu ada untuk cek history dan error log.</p>
               </div>
             </div>
 
@@ -250,8 +250,8 @@ export default function Landing() {
             <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
               <Bot className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-sm mb-0.5">🔐 Login Mudah dengan Dua Pilihan Aman</h3>
-                <p className="text-sm text-muted-foreground leading-snug">Pakai Google atau Email + OTP via Telegram. Keduanya super cepat, aman, dan tidak perlu hafal password rumit. Pilih yang cocok.</p>
+                <h3 className="font-semibold text-lg mb-0.5">🔐 Login Mudah dengan Dua Pilihan Aman</h3>
+                <p className="text-base text-muted-foreground leading-snug">Pakai Google atau Email + OTP via Telegram. Keduanya super cepat, aman, dan tidak perlu hafal password rumit. Pilih yang cocok.</p>
               </div>
             </div>
 
@@ -259,8 +259,8 @@ export default function Landing() {
             <div className="flex gap-3 p-3 rounded-lg border border-secondary/30 glassmorphism hover:border-secondary/60 transition">
               <CheckCircle2 className="h-6 w-6 text-secondary flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="font-semibold text-sm mb-0.5">📊 Dashboard Simpel, Semua yang Perlu Ada</h3>
-                <p className="text-sm text-muted-foreground leading-snug">Daftar bot, start/stop/restart, log debugging, monitoring performa. Satu tempat rapi dan intuitif. Bahkan pemula langsung paham.</p>
+                <h3 className="font-semibold text-lg mb-0.5">📊 Dashboard Simpel, Semua yang Perlu Ada</h3>
+                <p className="text-base text-muted-foreground leading-snug">Daftar bot, start/stop/restart, log debugging, monitoring performa. Satu tempat rapi dan intuitif. Bahkan pemula langsung paham.</p>
               </div>
             </div>
           </div>
