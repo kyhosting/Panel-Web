@@ -117,15 +117,30 @@ Config Injection:           ✓ READY
 **Process Manager** (`/server/system/process_manager.ts`):
 - Spawns child processes for NodeJS (node) or Python (python3) bot execution
 - Tracks PIDs, restart counts, and last start times
-- Implements auto-restart logic with configurable maximum attempts
+- Implements auto-restart logic with configurable maximum attempts (max 10 restarts)
 - Isolates each bot in separate folders under `/bots/{userId}/{botId}/`
+- **Auto-updates bot status to "error"** in database when bot process crashes
+- Notifies admin when bot exceeds max restart attempts
 
 **GitHub Integration** (`/server/system/system_github.ts`):
 - Clones repositories using simple-git library
 - V1 repo: `https://github.com/kyhosting/Fzl-bot` (NodeJS)
-- V2 repo: `https://github.com/kyhosting/Kifzlbot` (Python)
+- V2 repo: `https://github.com/kyhosting/Kifzlbot` (Python) - **CONFIRMED SETUP**
 - Anti-rename protection: Validates KIFZLDEV identifiers remain in cloned code
 - Shallow clones (`--depth 1`) for faster deployment
+
+**V2 Python Dependencies** (Required for V2 bots):
+- `python-telegram-bot==20.7`
+- `vobject==0.9.6.1`
+- `pandas==2.0.3`
+- `openpyxl==3.1.2`
+- `python-dateutil==2.8.2`
+
+**⚠️ Known V2 Limitation:**
+- Replit environment does not have `pip` available for Python dependency installation
+- V2 bots will fail to start with "ModuleNotFoundError" (missing telegram module)
+- System correctly marks V2 bots with "error" status in admin dashboard
+- Consider deploying V2 bots to external Python environment or waiting for Replit python support
 
 **Auto-bind Configuration** (`/server/system/system_autobind.ts`):
 - Automatically injects bot token and Telegram owner ID into bot configuration files
