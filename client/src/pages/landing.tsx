@@ -182,13 +182,13 @@ export default function Landing() {
             Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya—dari deployment otomatis sampai monitoring 24/7.
           </p>
           
-          <div className="flex flex-col items-center gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <div className="h-0.5 w-8 bg-gradient-to-r from-primary/0 to-primary/50" />
-              <span>Klik menu ⋮ di atas untuk login</span>
-              <div className="h-0.5 w-8 bg-gradient-to-l from-primary/0 to-primary/50" />
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex items-center gap-3">
+              <div className="h-0.5 w-12 bg-gradient-to-r from-primary/0 to-primary/50" />
+              <span className="text-lg sm:text-xl text-muted-foreground font-medium">Klik menu ⋮ di atas untuk login</span>
+              <div className="h-0.5 w-12 bg-gradient-to-l from-primary/0 to-primary/50" />
             </div>
-            <div className="text-xs text-muted-foreground/60 max-w-sm">
+            <div className="text-base text-muted-foreground/70 max-w-sm">
               Atau scroll ke bawah untuk lihat fitur-fitur platform kami
             </div>
           </div>
