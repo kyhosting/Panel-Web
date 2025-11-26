@@ -91,7 +91,7 @@ class ProcessManager {
         });
       });
     } else {
-      // Install pip dependencies for V2
+      // Install pip dependencies for V2 - using --user flag for proper installation
       return new Promise((resolve, reject) => {
         // Check for requirements file (with or without 's')
         let reqFile = "requirements.txt";
@@ -99,8 +99,16 @@ class ProcessManager {
           reqFile = "requirement.txt";
         }
 
-        // Use python3 -m pip to ensure we use the right Python interpreter
-        const command = `python3 -m pip install -r ${reqFile}`;
+        // Check if requirements file exists
+        const reqFilePath = path.join(folder, reqFile);
+        if (!fs.existsSync(reqFilePath)) {
+          console.log(`[V2] No requirements file found, skipping pip install`);
+          resolve();
+          return;
+        }
+
+        // Use python3 -m pip with --user flag to install to user site-packages
+        const command = `python3 -m pip install --user -r ${reqFile}`;
         const timeout = 180000; // 3 min for pip
         const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
 
@@ -108,10 +116,10 @@ class ProcessManager {
 
         const proc = exec(command, options, (error: any, stdout: any, stderr: any) => {
           if (error) {
-            console.error(`[V2] Install error: ${error.message}`);
-            console.error(`[V2] STDERR: ${stderr}`);
-            // Don't reject - continue anyway
-            console.log(`[V2] Continuing despite pip install error`);
+            // Log error but continue - dependencies might still be available globally
+            console.warn(`[V2] Pip install warning (may still work): ${error.message}`);
+            if (stderr) console.warn(`[V2] STDERR: ${stderr}`);
+            console.log(`[V2] Continuing with bot startup...`);
             resolve();
             return;
           }
@@ -122,10 +130,12 @@ class ProcessManager {
 
         // Log output in real time
         proc.stdout?.on("data", (data) => {
-          console.log(`[V2] Install: ${data.toString().trim()}`);
+          const output = data.toString().trim();
+          if (output) console.log(`[V2] Install: ${output}`);
         });
         proc.stderr?.on("data", (data) => {
-          console.log(`[V2] Install: ${data.toString().trim()}`);
+          const output = data.toString().trim();
+          if (output) console.log(`[V2] Install: ${output}`);
         });
       });
     }
@@ -173,11 +183,26 @@ class ProcessManager {
     console.log(`[${version === 1 ? "V1" : "V2"}] Starting bot ${botId}: ${command} ${args.join(" ")} in ${folder}`);
     console.log(`[${version === 1 ? "V1" : "V2"}] Bot token: ${botToken.slice(0, 10)}...`);
 
+    // Build environment for bot process
+    const botEnv = {
+      ...process.env,
+      BOT_TOKEN: botToken,
+      TELEGRAM_BOT_TOKEN: botToken,
+    };
+
+    // For V2 bots, ensure Python can find site-packages
+    if (version === 2) {
+      // Add python user site-packages to PYTHONPATH
+      const userSitePackages = `${process.env.HOME}/.local/lib/python3.11/site-packages`;
+      (botEnv as any).PYTHONPATH = userSitePackages + (process.env.PYTHONPATH ? `:${process.env.PYTHONPATH}` : "");
+      console.log(`[V2] PYTHONPATH set to: ${(botEnv as any).PYTHONPATH}`);
+    }
+
     const proc = spawn(command, args, {
       cwd: folder,
       detached: false,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, BOT_TOKEN: botToken, TELEGRAM_BOT_TOKEN: botToken },
+      env: botEnv,
     });
 
     // Handle spawn error (e.g., command not found)
