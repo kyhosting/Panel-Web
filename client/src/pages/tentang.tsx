@@ -256,7 +256,7 @@ export default function Tentang() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6 text-center text-muted-foreground">
-        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2025 - Dibuat dengan ❤️ oleh DEVELOPER KIFZLDEV untuk Developer Indonesia</p>
+        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2025</p>
       </footer>
     </div>
   );

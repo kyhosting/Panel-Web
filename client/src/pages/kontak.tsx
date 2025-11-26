@@ -240,7 +240,7 @@ export default function Kontak() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6 text-center text-muted-foreground">
-        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2025 - Hubungi DEVELOPER KIFZLDEV untuk Support & Kolaborasi</p>
+        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2025</p>
       </footer>
     </div>
   );

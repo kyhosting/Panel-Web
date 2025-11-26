@@ -254,7 +254,7 @@ export default function Keamanan() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6 text-center text-muted-foreground">
-        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2025 - Dikembangkan oleh DEVELOPER KIFZLDEV dengan ❤️</p>
+        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2025</p>
       </footer>
     </div>
   );
