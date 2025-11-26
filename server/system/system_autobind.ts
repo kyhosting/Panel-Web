@@ -109,13 +109,13 @@ function updateJsConfig(content: string, botToken: string, telegramId: string): 
   // Pattern 1: owner: [anything] or OWNER_ID: [anything] etc
   content = content.replace(
     /\b(owner|OWNER_ID|TELEGRAM_ID|ownerId)\s*:\s*\[[^\]]*\]/gi,
-    `$1: ["${telegramId}"]`
+    `$1: [${telegramId}]`
   );
 
   // Pattern 2: owner: "number" or owner: 'number' - convert to array
   content = content.replace(
     /\b(owner|OWNER_ID|TELEGRAM_ID|ownerId)\s*:\s*["']?\d+["']?/gi,
-    `$1: ["${telegramId}"]`
+    `$1: [${telegramId}]`
   );
 
   return content;
@@ -201,17 +201,18 @@ function updateEnvConfig(content: string, botToken: string, telegramId: string):
 function updateJsonConfig(content: string, botToken: string, telegramId: string): string {
   try {
     const config = JSON.parse(content);
+    const telegramIdNum = parseInt(telegramId, 10);
     
     // Try common key names for token
     if ("botToken" in config) config.botToken = botToken;
     if ("token" in config) config.token = botToken;
     if ("BOT_TOKEN" in config) config.BOT_TOKEN = botToken;
     
-    // Owner/ID must be array for .includes() to work
-    if ("ownerId" in config) config.ownerId = [telegramId];
-    if ("owner" in config) config.owner = [telegramId];
-    if ("OWNER_ID" in config) config.OWNER_ID = [telegramId];
-    if ("telegramId" in config) config.telegramId = [telegramId];
+    // Owner/ID must be array of numbers for .includes() to work
+    if ("ownerId" in config) config.ownerId = [telegramIdNum];
+    if ("owner" in config) config.owner = [telegramIdNum];
+    if ("OWNER_ID" in config) config.OWNER_ID = [telegramIdNum];
+    if ("telegramId" in config) config.telegramId = [telegramIdNum];
     
     return JSON.stringify(config, null, 2);
   } catch {
@@ -226,7 +227,7 @@ function createJsConfig(botToken: string, telegramId: string): string {
   return `// KIFZLDEV BOT CLOUD - Auto-generated config
 module.exports = {
   BOT_TOKEN: "${botToken}",
-  owner: ["${telegramId}"],
+  owner: [${telegramId}],
   PREFIX: ".",
 };
 `;
