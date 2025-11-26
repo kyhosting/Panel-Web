@@ -278,6 +278,7 @@ function UsersSection() {
             <Table>
               <TableHeader>
                 <TableRow className="border-border hover:bg-transparent">
+                  <TableHead className="font-semibold">ID Pengguna</TableHead>
                   <TableHead className="font-semibold">Nama Pengguna</TableHead>
                   <TableHead className="font-semibold">Email</TableHead>
                   <TableHead className="font-semibold">ID Telegram</TableHead>
@@ -288,6 +289,7 @@ function UsersSection() {
               <TableBody>
                 {users.map((user) => (
                   <TableRow key={user.id} className="border-border hover:bg-card/50 transition" data-testid={`row-user-${user.id}`}>
+                    <TableCell className="font-mono text-xs text-primary font-semibold">{user.id.slice(0, 12)}...</TableCell>
                     <TableCell className="font-medium">{user.username}</TableCell>
                     <TableCell className="font-mono text-sm">{user.email || "-"}</TableCell>
                     <TableCell className="font-mono text-sm">{user.telegramId || "-"}</TableCell>
