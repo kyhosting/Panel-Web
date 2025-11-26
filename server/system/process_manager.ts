@@ -99,7 +99,8 @@ class ProcessManager {
           reqFile = "requirement.txt";
         }
 
-        const command = `pip install -r ${reqFile}`;
+        // Use python3 -m pip to ensure we use the right Python interpreter
+        const command = `python3 -m pip install -r ${reqFile}`;
         const timeout = 180000; // 3 min for pip
         const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
 
@@ -109,13 +110,13 @@ class ProcessManager {
           if (error) {
             console.error(`[V2] Install error: ${error.message}`);
             console.error(`[V2] STDERR: ${stderr}`);
-            // Don't reject - continue anyway in case requirements file doesn't exist
-            console.log(`[V2] Continuing despite pip install error (may not have requirements file)`);
+            // Don't reject - continue anyway
+            console.log(`[V2] Continuing despite pip install error`);
             resolve();
             return;
           }
           console.log(`[V2] Dependencies installed successfully for ${folder}`);
-          if (stdout) console.log(`[V2] Install output: ${stdout.slice(0, 200)}`);
+          if (stdout) console.log(`[V2] Install output: ${stdout.slice(0, 500)}`);
           resolve();
         });
 
@@ -139,6 +140,15 @@ class ProcessManager {
 
     // Stop existing process if any
     await this.stopBotById(botId);
+
+    // For V2, verify Python dependencies are available
+    if (version === 2) {
+      console.log(`[V2] Verifying Python dependencies for bot ${botId}...`);
+      const verifyResult = await this.verifyPythonDependencies();
+      if (!verifyResult) {
+        console.warn(`[V2] Python dependencies verification failed, but continuing...`);
+      }
+    }
 
     // Determine entry point
     const entryPoints = version === 1 
@@ -315,6 +325,37 @@ class ProcessManager {
    */
   isRunning(botId: string): boolean {
     return this.processes.has(botId);
+  }
+
+  /**
+   * Verify Python dependencies are available
+   */
+  private async verifyPythonDependencies(): Promise<boolean> {
+    return new Promise((resolve) => {
+      // Try to import telegram module to verify it's available
+      const verifyCommand = `python3 -c "import telegram; print('OK')"`;
+      const timeout = 10000; // 10 sec timeout
+      const options = { shell: "/bin/bash" as any, timeout };
+
+      const proc = exec(verifyCommand, options, (error: any, stdout: any) => {
+        if (error) {
+          console.error(`[V2] Python telegram module NOT found: ${error.message}`);
+          resolve(false);
+          return;
+        }
+        if (stdout.includes("OK")) {
+          console.log(`[V2] Python telegram module verified successfully`);
+          resolve(true);
+        } else {
+          console.error(`[V2] Python telegram module verification failed`);
+          resolve(false);
+        }
+      });
+
+      proc.stdout?.on("data", (data) => {
+        console.log(`[V2] Verify output: ${data.toString().trim()}`);
+      });
+    });
   }
 }
 
