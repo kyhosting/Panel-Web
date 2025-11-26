@@ -107,12 +107,12 @@ export default function Kontak() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Mail className="h-5 w-5 text-primary" />
-                  Email
+                  📧 Email
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground text-sm">
-                  Hubungi kami melalui email untuk pertanyaan formal atau support bisnis.
+                  Email adalah cara formal untuk hubungin kami. Support untuk partnership, business inquiry, atau pertanyaan umum.
                 </p>
                 <a
                   href="mailto:developer@kifzldev.com"
@@ -130,12 +130,12 @@ export default function Kontak() {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <MessageCircle className="h-5 w-5 text-secondary" />
-                  Telegram
+                  💬 Telegram
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <p className="text-muted-foreground text-sm">
-                  Chat dengan kami di Telegram untuk support cepat dan real-time.
+                  Prefer chat langsung? Hubungi kami di Telegram. Response lebih cepat, real-time support, dan bisa direct discussion tentang bot Anda.
                 </p>
                 <a
                   href="https://t.me/kifzldev"
@@ -156,12 +156,12 @@ export default function Kontak() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Github className="h-5 w-5 text-primary" />
-                GitHub Repository
+                🔗 GitHub Repository
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Kode KIFZLDEV BOT CLOUD tersedia di GitHub. Silakan fork, star, atau kontribusi!
+                Penasaran bagaimana kami build platform ini? Semua kode KIFZLDEV BOT CLOUD ada di GitHub. Silakan fork, star, atau bahkan kontribusi code Anda!
               </p>
               <a
                 href="https://github.com/kifzldev/bot-cloud"

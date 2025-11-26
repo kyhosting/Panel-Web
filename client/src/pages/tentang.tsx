@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Zap, Code2, Palette, Users, Target, Shield } from "lucide-react";
+import { Zap, Code2, Users, Target, Globe, Rocket } from "lucide-react";
 import { useState } from "react";
 
 export default function Tentang() {
@@ -19,7 +19,7 @@ export default function Tentang() {
           className="flex items-center gap-2 text-primary font-bold hover:opacity-80"
           data-testid="button-home"
         >
-          <Zap className="h-5 w-5" />
+          <Target className="h-5 w-5" />
           <span className="hidden sm:inline">KIFZLDEV</span>
         </button>
 
@@ -95,155 +95,158 @@ export default function Tentang() {
         <div className="space-y-8">
           <div className="space-y-2">
             <h1 className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-pulse">
-              ℹ️ Tentang Pembuatan Website Ini
+              ℹ️ Tentang KIFZLDEV BOT CLOUD
             </h1>
-            <p className="text-muted-foreground text-lg">Filosofi, tujuan, dan teknologi di balik KIFZLDEV BOT CLOUD</p>
+            <p className="text-muted-foreground text-lg">Kenapa kami buat platform ini dan apa yang membuatnya berbeda</p>
           </div>
 
-          {/* Tujuan */}
+          {/* Alasan Dibuat */}
           <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Target className="h-5 w-5 text-primary" />
-                Tujuan & Visi
+                Kenapa KIFZLDEV BOT CLOUD Ada?
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground leading-relaxed">
-                KIFZLDEV BOT CLOUD dibuat karena kami percaya hosting bot Telegram seharusnya mudah dan aman untuk semua orang. Kami ingin setiap developer bisa fokus bikin bot yang keren, tanpa khawatir soal server dan infrastructure yang rumit.
+                DEVELOPER KIFZLDEV lihat banyak developer yang pengen bikin bot Telegram tapi takut sama masalah server, infrastructure, deployment. Mereka harus rent server sendiri, setup database, deal dengan error di production. Capek! 
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Makanya DEVELOPER KIFZLDEV buat KIFZLDEV BOT CLOUD - platform yang handle semua urusan infrastructure, jadi developer bisa fokus ke yang penting: membuat bot yang keren dan fungsional!
               </p>
               <div className="bg-primary/10 border-l-4 border-primary p-4 rounded">
-                <p className="text-sm font-semibold text-primary mb-2">🎯 Misi Kami</p>
+                <p className="text-sm font-semibold text-primary mb-2">🎯 Visi Kami</p>
                 <p className="text-sm text-muted-foreground">
-                  Memberikan platform hosting bot Telegram yang terpercaya, mudah digunakan, super aman, dan didukung penuh oleh DEVELOPER KIFZLDEV untuk komunitas developer Indonesia.
+                  Membuat deployment bot Telegram semudah upload kode. Tanpa ribet, tanpa kompromi di security. Itu aja!
                 </p>
               </div>
             </CardContent>
           </Card>
 
-          {/* Teknologi */}
+          {/* Keunggulan */}
           <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Code2 className="h-5 w-5 text-primary" />
-                Teknologi yang Digunakan
+                <Rocket className="h-5 w-5 text-primary" />
+                Apa yang Bikin Kami Beda?
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="bg-primary/10 p-4 rounded">
-                  <h4 className="font-semibold text-primary mb-2">Frontend</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• React 18 + TypeScript</li>
-                    <li>• Vite (build tool modern)</li>
-                    <li>• Tailwind CSS</li>
-                    <li>• Shadcn UI components</li>
-                  </ul>
-                </div>
-                <div className="bg-secondary/10 p-4 rounded">
-                  <h4 className="font-semibold text-secondary mb-2">Backend</h4>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• Node.js + Express.js</li>
-                    <li>• PostgreSQL Database</li>
-                    <li>• Drizzle ORM</li>
-                    <li>• Passport.js Auth</li>
-                  </ul>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Desain */}
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Palette className="h-5 w-5 text-primary" />
-                Konsep Desain: Dark + Neon
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground">
-                DEVELOPER KIFZLDEV memilih dark mode dengan neon ungu & cyan karena beberapa alasan yang keren:
-              </p>
-              <ul className="space-y-2 text-sm">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold mt-0.5">✓</span>
-                  <span><strong>Mata Tidak Lelah:</strong> Dark mode lebih nyaman kalau dipakai berjam-jam</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold mt-0.5">✓</span>
-                  <span><strong>Kontras Sempurna:</strong> Warna neon menonjol terang di background gelap</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold mt-0.5">✓</span>
-                  <span><strong>Vibe Modern & Tech:</strong> Terlihat futuristik dan cocok untuk developer</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold mt-0.5">✓</span>
-                  <span><strong>Branding Unik:</strong> Neon ungu & cyan adalah identitas khas KIFZLDEV</span>
-                </li>
-              </ul>
-            </CardContent>
-          </Card>
-
-          {/* Filosofi */}
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-primary" />
-                Filosofi Interface
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-3">
               <div className="space-y-3">
                 <div className="border-l-4 border-primary pl-4">
-                  <h4 className="font-semibold text-primary mb-1">Simplicity First</h4>
-                  <p className="text-sm text-muted-foreground">Setiap fitur dirancang sesederhana mungkin agar mudah dipahami siapa saja.</p>
+                  <h4 className="font-semibold text-primary mb-1">⚡ Super Cepat Deploy</h4>
+                  <p className="text-sm text-muted-foreground">Dari klik tombol "Buat Bot" sampai bot aktif? Hitungan detik. Sistem kami auto-clone repo, auto-setup, auto-deploy. Semuanya otomatis!</p>
                 </div>
                 <div className="border-l-4 border-secondary pl-4">
-                  <h4 className="font-semibold text-secondary mb-1">Performance Oriented</h4>
-                  <p className="text-sm text-muted-foreground">Loading cepat, animasi smooth, dan responsif di semua perangkat.</p>
+                  <h4 className="font-semibold text-secondary mb-1">🔒 Secure by Default</h4>
+                  <p className="text-sm text-muted-foreground">Tidak perlu konfigurasi security yang ribet. Semua sudah aman dari default: enkripsi, auto-restart, monitoring 24/7. Kita jaga bot Anda serius-serius.</p>
                 </div>
                 <div className="border-l-4 border-primary pl-4">
-                  <h4 className="font-semibold text-primary mb-1">User-Centric Design</h4>
-                  <p className="text-sm text-muted-foreground">Setiap keputusan desain berfokus pada pengalaman pengguna terbaik.</p>
+                  <h4 className="font-semibold text-primary mb-1">💪 Dual Version Support</h4>
+                  <p className="text-sm text-muted-foreground">Mulai gratis dengan V1 (NodeJS), atau upgrade ke V2 (Python) kalau bot Anda makin kompleks. Fleksibel sesuai kebutuhan Anda.</p>
+                </div>
+                <div className="border-l-4 border-secondary pl-4">
+                  <h4 className="font-semibold text-secondary mb-1">🤝 Support dari DEVELOPER KIFZLDEV</h4>
+                  <p className="text-sm text-muted-foreground">Ada masalah? Hubungi kami langsung. DEVELOPER KIFZLDEV siap membantu debugging, optimize performa, atau discuss fitur baru.</p>
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          {/* UX */}
+          {/* Fitur Utama */}
           <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Zap className="h-5 w-5 text-primary" />
-                User Experience (UX)
+                Fitur Unggulan Platform
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="bg-primary/10 p-4 rounded">
+                  <h4 className="font-semibold text-primary mb-3">GitHub Auto-Deploy</h4>
+                  <p className="text-sm text-muted-foreground">Push ke GitHub, platform otomatis clone dan deploy. Tidak perlu manual upload atau FTP. Git-based workflow seperti di production-grade company!</p>
+                </div>
+                <div className="bg-secondary/10 p-4 rounded">
+                  <h4 className="font-semibold text-secondary mb-3">Auto-Restart & Monitoring</h4>
+                  <p className="text-sm text-muted-foreground">Bot crash? Tidak perlu khawatir. Sistem auto-restart dan terus monitor performa. Dashboard real-time buat tracking status bot.</p>
+                </div>
+                <div className="bg-primary/10 p-4 rounded">
+                  <h4 className="font-semibold text-primary mb-3">Dual Auth System</h4>
+                  <p className="text-sm text-muted-foreground">Login pakai Google atau Email OTP via Telegram. Pilih yang paling nyaman, keduanya super aman dan instant.</p>
+                </div>
+                <div className="bg-secondary/10 p-4 rounded">
+                  <h4 className="font-semibold text-secondary mb-3">Admin Dashboard</h4>
+                  <p className="text-sm text-muted-foreground">Kelola semua bot dari satu dashboard yang cantik. Start, stop, restart, delete - semua cukup satu klik dari interface yang intuitif.</p>
+                </div>
+                <div className="bg-primary/10 p-4 rounded">
+                  <h4 className="font-semibold text-primary mb-3">Resource Isolation</h4>
+                  <p className="text-sm text-muted-foreground">Setiap bot jalan di container terpisah. Bot Anda tidak bakal crash karena bot orang lain, dan sebaliknya. Terisolasi dengan sempurna.</p>
+                </div>
+                <div className="bg-secondary/10 p-4 rounded">
+                  <h4 className="font-semibold text-secondary mb-3">Upgrade Request System</h4>
+                  <p className="text-sm text-muted-foreground">Mulai gratis, terus berkembang? Ada upgrade path yang jelas. Submit request, DEVELOPER KIFZLDEV review, approve, dan Anda bisa unlock fitur V2.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* User-Friendly */}
+          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-primary" />
+                Untuk Siapa Aja Platform Ini?
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-muted-foreground">
-                Pengalaman pengguna kami dirancang dengan prinsip:
-              </p>
-              <ul className="space-y-2 text-sm">
+              <div className="space-y-3">
+                <div className="bg-primary/10 p-4 rounded">
+                  <h4 className="font-semibold text-primary mb-2">👨‍💻 Developer Individual</h4>
+                  <p className="text-sm text-muted-foreground">Bikin bot side project? Pas sekali. Tidak perlu setup server rumit, cukup fokus coding. Deploy dalam beberapa klik.</p>
+                </div>
+                <div className="bg-secondary/10 p-4 rounded">
+                  <h4 className="font-semibold text-secondary mb-2">👥 Tim Startup</h4>
+                  <p className="text-sm text-muted-foreground">Butuh host bot untuk product Anda? KIFZLDEV BOT CLOUD scalable, reliable, dan support-nya bagus. Fokus ke bisnis logic, bukan infrastructure.</p>
+                </div>
+                <div className="bg-primary/10 p-4 rounded">
+                  <h4 className="font-semibold text-primary mb-2">🏢 Agency & Freelancer</h4>
+                  <p className="text-muted-foreground">Client minta hosting bot? Ini solusi terbaik. Paket harga jelas, uptime terjamin, support professional. Tinggal reference ke DEVELOPER KIFZLDEV, selesai!</p>
+                </div>
+                <div className="bg-secondary/10 p-4 rounded">
+                  <h4 className="font-semibold text-secondary mb-2">🎓 Learner & Hobbyist</h4>
+                  <p className="text-sm text-muted-foreground">Lagi belajar bikin bot? Platform kami beginner-friendly. Dokumentasi lengkap, error messages yang jelas, dan support dari DEVELOPER KIFZLDEV kapan butuh.</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Philosophy */}
+          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Globe className="h-5 w-5 text-primary" />
+                Filosofi DEVELOPER KIFZLDEV
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm">
+              <ul className="space-y-2">
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">✓</span>
-                  <span><strong>Zero Learning Curve:</strong> Interface intuitif, tidak perlu tutorial panjang</span>
+                  <span><strong>Simple First:</strong> Bikin segala sesuatu semudah mungkin. Tidak ada unnecessary complexity. Kalau bisa 1 klik, tidak perlu 10 langkah.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-secondary font-bold">✓</span>
-                  <span><strong>Fast Interactions:</strong> Semua aksi responsif tanpa delay</span>
+                  <span><strong>Secure by Default:</strong> Security bukan pilihan, tapi standar. Semua sudah aman tanpa developer harus configure rumit.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary font-bold">✓</span>
-                  <span><strong>Clear Feedback:</strong> Setiap aksi memberikan feedback visual jelas</span>
+                  <span><strong>Developer Experience:</strong> Kami hargai waktu Anda. Dashboard yang intuitif, dokumentasi yang jelas, dan support yang responsif.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-secondary font-bold">✓</span>
-                  <span><strong>Mobile First:</strong> Sempurna di mobile, tablet, dan desktop</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold">✓</span>
-                  <span><strong>Accessibility:</strong> Dapat digunakan oleh semua orang</span>
+                  <span><strong>Community First:</strong> Kami support komunitas developer Indonesia. Fair pricing, transparan, dan welcome feedback untuk improvement.</span>
                 </li>
               </ul>
             </CardContent>

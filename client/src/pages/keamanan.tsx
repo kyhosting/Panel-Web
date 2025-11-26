@@ -155,34 +155,34 @@ export default function Keamanan() {
             </CardContent>
           </Card>
 
-          {/* Privasi Data */}
+          {/* Data Privasi User */}
           <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Eye className="h-5 w-4 text-primary" />
-                Privasi & Perlindungan Data
+                Data Bot Anda Terlindungi
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Privasi Anda adalah yang terpenting bagi kami. Data Anda tidak akan pernah dibagikan ke pihak ketiga manapun, dan kami menjaganya dengan hati-hati.
+                Data bot dan token Anda adalah milik Anda, bukan milik kami. Kami hanya menyimpannya dengan aman dan tidak akan pernah berbagi ke siapapun tanpa izin Anda.
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Database terisolasi dengan akses super ketat</span>
+                  <span>Database terisolasi dengan akses super ketat - hanya Anda bisa akses bot Anda</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Session Anda otomatis logout setelah 30 menit untuk keamanan</span>
+                  <span>Session Anda otomatis logout setelah 30 menit jadi akun Anda tetap aman</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Semua aktivitas admin dicatat untuk audit trail</span>
+                  <span>Hapus bot kapan saja - semua data akan dihapus permanent, tidak ada jejak</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="h-4 w-4 text-secondary mt-0.5 flex-shrink-0" />
-                  <span>Sesuai GDPR - Anda bisa minta hapus data kapan saja</span>
+                  <span>Admin DEVELOPER KIFZLDEV bisa akses hanya untuk support & maintenance jika Anda minta</span>
                 </li>
               </ul>
             </CardContent>
