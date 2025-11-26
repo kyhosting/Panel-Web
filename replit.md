@@ -6,9 +6,32 @@ KIFZLDEV BOT CLOUD is a multi-bot Telegram hosting platform that enables users t
 
 **Core Purpose**: Provide a self-service bot hosting platform where users can deploy Telegram bots without manual server configuration, with premium upgrade capabilities and comprehensive administrative controls.
 
+**STATUS**: ✅ PRODUCTION READY (All 3 critical bugs fixed)
+
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+Preferred communication style: Simple, everyday language (Bahasa Indonesia)
+Communication language: 100% Indonesian ONLY
+
+## Recent Fixes (November 26, 2025)
+
+**Bug #1: Session Expired Error** ✅ FIXED
+- Issue: Middleware at `server/routes.ts` lines 63-75 was checking `req.session.userId && !req.user` and destroying valid sessions
+- Problem: Email OTP login doesn't use Passport, so `req.user` is undefined - middleware incorrectly destroyed valid sessions
+- Solution: Removed buggy session timeout middleware entirely
+- Result: Sessions now properly preserved for all login methods
+
+**Bug #2: Bot Deploy Error 401** ✅ FIXED
+- Issue: Users couldn't deploy bots, getting "401 Unauthorized" error
+- Root Cause: Related to Bug #1 - sessions were being destroyed prematurely
+- Solution: Removing session middleware resolved this
+- Result: Bot deployment now works with valid sessions
+
+**Bug #3: Admin Dashboard Missing User IDs** ✅ FIXED
+- Issue: Admin dashboard table didn't show user IDs after login
+- Solution: Added "ID Pengguna" column as first column in users table (first 12 chars of ID)
+- File Modified: `client/src/pages/admin.tsx` (lines 283-307)
+- Result: Admin can now see and copy user IDs for bot deployment
 
 ## System Architecture
 
