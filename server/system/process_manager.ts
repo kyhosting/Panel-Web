@@ -22,7 +22,7 @@ class ProcessManager {
    */
   async deployBot(bot: Bot, user: User): Promise<{ folderPath: string; pid: number }> {
     const folderPath = getBotFolderPath(bot.userId, bot.id);
-    const version = user.premium ? 2 : 1;
+    const version = bot.version || (user.premium ? 2 : 1);
 
     console.log(`Deploying bot ${bot.id} (V${version}) to ${folderPath}...`);
 
