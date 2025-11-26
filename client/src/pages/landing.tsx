@@ -1,14 +1,80 @@
+import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Server, Bot, Zap, Shield, Cpu, CheckCircle2 } from "lucide-react";
+import { Server, Bot, Zap, Shield, Cpu, CheckCircle2, AlignLeft, X } from "lucide-react";
 import { SiGoogle } from "react-icons/si";
 
 export default function Landing() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
+      {/* Fixed Top Menu - Hamburger di pojok kiri atas */}
+      <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-4 bg-gradient-to-b from-background via-background to-transparent">
+        <div className="flex items-center gap-2">
+          <div className="bg-primary/20 p-2 rounded-lg">
+            <Bot className="h-5 w-5 text-primary" />
+          </div>
+          <span className="font-bold text-primary hidden sm:inline">KIFZLDEV</span>
+        </div>
+
+        {/* Hamburger Menu Button */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="p-2 hover:bg-primary/10 rounded-lg transition text-muted-foreground hover:text-primary"
+          data-testid="button-menu"
+        >
+          {menuOpen ? <X className="h-6 w-6" /> : <AlignLeft className="h-6 w-6" />}
+        </button>
+      </div>
+
+      {/* Dropdown Menu - Pojok Kiri Atas */}
+      {menuOpen && (
+        <div className="fixed top-16 left-4 z-50 w-64 glassmorphism border border-primary/30 rounded-lg shadow-lg overflow-hidden">
+          <div className="space-y-2 p-4">
+            <Button
+              asChild
+              className="w-full neon-glow-purple justify-start text-base font-semibold"
+              size="lg"
+              data-testid="menu-google-login"
+            >
+              <a href="/auth/google">
+                <SiGoogle className="mr-2 h-4 w-4" />
+                Login dengan Google
+              </a>
+            </Button>
+
+            <Button
+              asChild
+              className="w-full neon-glow-cyan border-secondary justify-start text-base font-semibold"
+              variant="outline"
+              size="lg"
+              data-testid="menu-email-login"
+            >
+              <Link href="/login">
+                <Bot className="mr-2 h-4 w-4" />
+                Login dengan Email
+              </Link>
+            </Button>
+
+            <div className="border-t border-primary/20 pt-2 mt-2">
+              <Button
+                asChild
+                variant="ghost"
+                className="w-full justify-start text-sm text-muted-foreground hover:text-primary"
+                size="sm"
+                data-testid="menu-admin"
+              >
+                <a href="/admin/login">Admin Portal</a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Hero Section with Neon Gradient */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         {/* Animated background gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-background to-secondary/20 opacity-50" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(155,92,255,0.1),transparent_50%)]" />
@@ -21,61 +87,32 @@ export default function Landing() {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto">
-            Multi-bot Telegram hosting platform with automated deployment, 
-            V1 NodeJS and V2 Python support, and advanced management features
+            Platform hosting bot Telegram dengan deployment otomatis V1 NodeJS dan V2 Python, serta fitur manajemen canggih
           </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-            <Button
-              size="lg"
-              className="neon-glow-purple text-lg px-8 py-6 min-w-[200px]"
-              asChild
-              data-testid="button-google-login"
-            >
-              <a href="/auth/google">
-                <SiGoogle className="mr-2 h-5 w-5" />
-                Login with Google
-              </a>
-            </Button>
-            
-            <Button
-              size="lg"
-              variant="outline"
-              className="neon-glow-cyan text-lg px-8 py-6 min-w-[200px] border-secondary hover:bg-secondary/10"
-              asChild
-              data-testid="button-email-login"
-            >
-              <Link href="/login">
-                <Bot className="mr-2 h-5 w-5" />
-                Login with Email
-              </Link>
-            </Button>
-          </div>
 
           {/* Feature Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             <Card className="glassmorphism p-6 hover-elevate">
               <Server className="h-12 w-12 text-primary mb-4 mx-auto" />
-              <h3 className="text-xl font-semibold mb-2">Auto Deployment</h3>
+              <h3 className="text-xl font-semibold mb-2">Deployment Otomatis</h3>
               <p className="text-muted-foreground text-sm">
-                Clone, configure, and start your bots automatically with zero manual setup
+                Clone, konfigurasi, dan jalankan bot Anda secara otomatis tanpa setup manual
               </p>
             </Card>
 
             <Card className="glassmorphism p-6 hover-elevate">
               <Zap className="h-12 w-12 text-secondary mb-4 mx-auto" />
-              <h3 className="text-xl font-semibold mb-2">Dual Version Support</h3>
+              <h3 className="text-xl font-semibold mb-2">Dukungan Dual Version</h3>
               <p className="text-muted-foreground text-sm">
-                Start with free V1 NodeJS bots, upgrade to premium V2 Python with advanced features
+                Mulai dari V1 NodeJS gratis, upgrade ke V2 Python premium dengan fitur lanjutan
               </p>
             </Card>
 
             <Card className="glassmorphism p-6 hover-elevate">
               <Shield className="h-12 w-12 text-primary mb-4 mx-auto" />
-              <h3 className="text-xl font-semibold mb-2">Secure & Isolated</h3>
+              <h3 className="text-xl font-semibold mb-2">Aman & Terisolasi</h3>
               <p className="text-muted-foreground text-sm">
-                Each bot runs in isolated environment with automatic restart and monitoring
+                Setiap bot berjalan di lingkungan terisolasi dengan auto-restart dan monitoring
               </p>
             </Card>
           </div>
@@ -86,7 +123,7 @@ export default function Landing() {
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-4xl font-bold text-center mb-12">
-            Why Choose <span className="text-primary">KIFZLDEV</span> BOT CLOUD?
+            Mengapa Memilih <span className="text-primary">KIFZLDEV</span> BOT CLOUD?
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -95,9 +132,9 @@ export default function Landing() {
                 <Cpu className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold mb-2">Process Management</h3>
+                <h3 className="text-xl font-semibold mb-2">Manajemen Proses</h3>
                 <p className="text-muted-foreground">
-                  Automatic restart on failure, PID tracking, and real-time status monitoring
+                  Auto-restart saat gagal, tracking PID, dan monitoring status real-time
                 </p>
               </div>
             </div>
@@ -107,9 +144,9 @@ export default function Landing() {
                 <Bot className="h-6 w-6 text-secondary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold mb-2">Config Auto-Injection</h3>
+                <h3 className="text-xl font-semibold mb-2">Auto-Inject Konfigurasi</h3>
                 <p className="text-muted-foreground">
-                  Smart detection and injection of bot tokens and Telegram IDs into config files
+                  Deteksi cerdas dan injeksi otomatis token bot dan ID Telegram ke file konfigurasi
                 </p>
               </div>
             </div>
@@ -119,9 +156,9 @@ export default function Landing() {
                 <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold mb-2">Telegram OTP</h3>
+                <h3 className="text-xl font-semibold mb-2">OTP Telegram</h3>
                 <p className="text-muted-foreground">
-                  Secure email registration with OTP verification delivered via Telegram bot
+                  Registrasi email aman dengan verifikasi OTP dikirim melalui bot Telegram
                 </p>
               </div>
             </div>
@@ -131,9 +168,9 @@ export default function Landing() {
                 <Zap className="h-6 w-6 text-secondary" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold mb-2">Keepalive System</h3>
+                <h3 className="text-xl font-semibold mb-2">Sistem Keepalive</h3>
                 <p className="text-muted-foreground">
-                  24/7 uptime with automatic health checks and recovery
+                  Uptime 24/7 dengan health check otomatis dan recovery sistem
                 </p>
               </div>
             </div>
