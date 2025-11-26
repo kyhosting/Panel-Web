@@ -120,7 +120,7 @@ class ProcessManager {
       cwd: folder,
       detached: false,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, BOT_TOKEN: botToken },
+      env: { ...process.env, BOT_TOKEN: botToken, TELEGRAM_BOT_TOKEN: botToken },
     });
 
     // Handle spawn error (e.g., command not found)
