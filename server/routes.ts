@@ -51,7 +51,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       resave: false,
       saveUninitialized: false,
       cookie: {
-        secure: process.env.NODE_ENV === "production",
+        secure: process.env.NODE_ENV === "production" ? true : false,
+        sameSite: "lax",
+        httpOnly: true,
         maxAge: 24 * 60 * 60 * 1000, // 24 hours
       },
     })
@@ -555,6 +557,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error: any) {
       res.status(500).json({ message: error.message });
     }
+  });
+
+  // ============ DEBUG ============
+
+  app.get("/api/debug/session", (req, res) => {
+    res.json({
+      hasSession: !!req.session,
+      userId: req.session?.userId,
+      isAdmin: req.session?.isAdmin,
+      isAuthenticated: !!req.user,
+    });
   });
 
   // ============ KEEPALIVE ============
