@@ -263,7 +263,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6">
         <div className="container mx-auto text-center text-muted-foreground">
-          <p className="font-mono">KIFZLDEV BOT CLOUD © 2024 - Dikembangkan dengan ❤️ oleh DEVELOPER KIFZLDEV</p>
+          <p className="font-mono">KIFZLDEV BOT CLOUD © 2025 - Dikembangkan dengan ❤️ oleh DEVELOPER KIFZLDEV</p>
         </div>
       </footer>
 
