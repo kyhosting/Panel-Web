@@ -168,95 +168,122 @@ export default function Landing() {
 
         {/* Content */}
         <div className="relative z-10 text-center space-y-6 px-4 max-w-4xl mx-auto">
-          <div className="space-y-2">
+          <div className="space-y-4">
             <h1 className="text-5xl sm:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-pulse">
               KIFZLDEV BOT CLOUD
             </h1>
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Platform hosting bot Telegram modern dengan deployment otomatis, dual version (NodeJS & Python), dan sistem keamanan berlapis
+            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya - dari deployment otomatis sampai monitoring 24/7. Fokus ke logika bot, biarkan kami yang handle infrastructure.
             </p>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12 text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-          ✨ Fitur Unggulan
-        </h2>
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div className="space-y-16">
+          {/* Intro */}
+          <div className="text-center space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+              ✨ Kenapa Developer Pilih KIFZLDEV BOT CLOUD?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Kami bikin semua hal yang biasanya bikin stress jadi super mudah. Deployment, security, monitoring - semuanya sudah kami handle untuk Anda.
+            </p>
+          </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition hover:shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="bg-primary/20 p-3 rounded-lg w-fit">
-                <Zap className="h-6 w-6 text-primary" />
+          {/* Main Benefits */}
+          <div className="space-y-12">
+            {/* Feature 1 */}
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="flex-shrink-0">
+                <div className="bg-primary/20 p-4 rounded-lg">
+                  <Zap className="h-8 w-8 text-primary" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold">⚡ Deployment Otomatis</h3>
-              <p className="text-muted-foreground text-sm">
-                Tinggal upload, kami yang urus semuanya! Clone repository, setup, dan deploy bot Anda dalam hitungan detik. Tanpa perlu install di server pribadi.
-              </p>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="text-2xl font-bold mb-3">Deploy Bot dalam Detik, Bukan Jam</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  Bagian tersulit dari hosting bot adalah setup infrastruktur. Tapi di sini? Cukup klik "Buat Bot", masukkan token Anda, dan langsung deploy. Repository Anda otomatis di-clone, dependencies ter-install, dan bot mulai jalan. Semuanya terjadi dalam hitungan detik, bukan jam atau hari. Anda bisa fokus ke fitur bot yang benar-benar penting.
+                </p>
+              </div>
+            </div>
 
-          <Card className="glassmorphism border-secondary/30 hover:border-secondary/60 transition hover:shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="bg-secondary/20 p-3 rounded-lg w-fit">
-                <Server className="h-6 w-6 text-secondary" />
+            {/* Feature 2 */}
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="flex-shrink-0">
+                <div className="bg-secondary/20 p-4 rounded-lg">
+                  <Server className="h-8 w-8 text-secondary" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold">🎯 Pilih Bot Anda</h3>
-              <p className="text-muted-foreground text-sm">
-                Mulai dari V1 NodeJS (gratis!), atau upgrade ke V2 Python (premium) dengan fitur lebih banyak dan performa lebih kuat.
-              </p>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="text-2xl font-bold mb-3">Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  Versi V1 gratis dengan NodeJS sudah cukup powerful untuk kebanyakan bot. Tapi kalau bot Anda berkembang dan butuh performa lebih? Tinggal upgrade ke V2 dengan Python yang lebih advanced. Tidak perlu beli server baru atau setup ulang. Cukup request upgrade, kami approve, selesai. Fleksibel sesuai kebutuhan Anda yang berubah seiring waktu.
+                </p>
+              </div>
+            </div>
 
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition hover:shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="bg-primary/20 p-3 rounded-lg w-fit">
-                <Shield className="h-6 w-6 text-primary" />
+            {/* Feature 3 */}
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="flex-shrink-0">
+                <div className="bg-primary/20 p-4 rounded-lg">
+                  <Shield className="h-8 w-8 text-primary" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold">🔒 Super Aman</h3>
-              <p className="text-muted-foreground text-sm">
-                Setiap bot Anda terisolasi dengan container terpisah. Enkripsi end-to-end dan monitoring 24/7 memastikan keamanan data Anda.
-              </p>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="text-2xl font-bold mb-3">Security Bukan Sekedar Fitur, Tapi Standar</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  Setiap bot Anda berjalan di container yang terisolasi - artinya bot Anda tidak bakal crash karena bot orang lain, dan sebaliknya. Semua data dienkripsi end-to-end, password di-hash dengan standar enterprise, dan monitoring 24/7 untuk deteksi ancaman. Anda tidak perlu setup security config yang rumit. Semuanya sudah aman dari awal.
+                </p>
+              </div>
+            </div>
 
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition hover:shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="bg-primary/20 p-3 rounded-lg w-fit">
-                <Cpu className="h-6 w-6 text-primary" />
+            {/* Feature 4 */}
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="flex-shrink-0">
+                <div className="bg-secondary/20 p-4 rounded-lg">
+                  <Cpu className="h-8 w-8 text-secondary" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold">🔄 Auto-Restart</h3>
-              <p className="text-muted-foreground text-sm">
-                Bot Anda jatuh? Tenang! Sistem kami otomatis restart dan jalankan ulang. Anda tetap bisa fokus coding.
-              </p>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="text-2xl font-bold mb-3">Bot Crash? Kami Auto-Restart Tanpa Notif Panjang</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  Masalah umum dari hosting bot adalah downtime. Bot crash, terus stuck offline hingga Anda sadar. Nah, di sini sistem kami otomatis detect dan restart bot dalam beberapa detik. Anda tetap fokus, bot tetap running. Cek dashboard kapan saja untuk lihat history dan error log kalau penasaran apa yang terjadi.
+                </p>
+              </div>
+            </div>
 
-          <Card className="glassmorphism border-secondary/30 hover:border-secondary/60 transition hover:shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="bg-secondary/20 p-3 rounded-lg w-fit">
-                <Bot className="h-6 w-6 text-secondary" />
+            {/* Feature 5 */}
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="flex-shrink-0">
+                <div className="bg-primary/20 p-4 rounded-lg">
+                  <Bot className="h-8 w-8 text-primary" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold">🔐 Login Mudah</h3>
-              <p className="text-muted-foreground text-sm">
-                Pilih: login pakai Google atau Email OTP via Telegram. Dua cara, sama-sama aman dan praktis!
-              </p>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="text-2xl font-bold mb-3">Login Itu Harus Mudah, Bukan Ribet</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  Dua pilihan login yang sama-sama aman. Pakai Google - langsung bisa masuk tanpa setup password baru. Atau pakai Email + OTP via Telegram - kode 6 digit yang langsung masuk ke Telegram Anda. Pilih yang paling cocok. Keduanya super cepat dan aman, tanpa perlu hafal password yang rumit.
+                </p>
+              </div>
+            </div>
 
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition hover:shadow-lg">
-            <CardContent className="p-6 space-y-4">
-              <div className="bg-primary/20 p-3 rounded-lg w-fit">
-                <CheckCircle2 className="h-6 w-6 text-primary" />
+            {/* Feature 6 */}
+            <div className="flex flex-col sm:flex-row gap-6 items-start">
+              <div className="flex-shrink-0">
+                <div className="bg-secondary/20 p-4 rounded-lg">
+                  <CheckCircle2 className="h-8 w-8 text-secondary" />
+                </div>
               </div>
-              <h3 className="text-xl font-bold">📊 Admin Panel</h3>
-              <p className="text-muted-foreground text-sm">
-                Dashboard yang cantik untuk kelola user, monitor bot, dan proses upgrade request. Semua dalam satu tempat yang rapi.
-              </p>
-            </CardContent>
-          </Card>
+              <div>
+                <h3 className="text-2xl font-bold mb-3">Dashboard yang Simpel, Bukan Kompleks</h3>
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  Tidak ada fitur yang tidak berguna atau interface yang bikin bingung. Dashboard kami punya semua yang Anda butuh: daftar bot dengan status real-time, kontrol start/stop/restart, log untuk debugging, dan monitoring performa. Semuanya dalam satu tempat yang rapi dan intuitif. Bahkan orang yang pertama kali pakai platform pun langsung mengerti.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
