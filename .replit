@@ -4,7 +4,7 @@ hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
 
 [nix]
 channel = "stable-24_05"
-packages = ["python3"]
+packages = ["python3", "python312", "python312Packages.pip", "python312Packages.python-telegram-bot", "python312Packages.vobject", "python312Packages.pandas", "python312Packages.openpyxl", "python312Packages.python-dateutil"]
 
 [deployment]
 deploymentTarget = "autoscale"
