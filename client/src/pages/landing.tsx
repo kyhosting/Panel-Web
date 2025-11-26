@@ -158,22 +158,47 @@ export default function Landing() {
       )}
 
       {/* Hero Section with Neon Gradient */}
-      <section className="relative py-8 flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
         {/* Animated background gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10 opacity-50" />
         <div className="absolute inset-0">
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-pulse" />
-          <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-secondary/20 rounded-full mix-blend-screen filter blur-3xl opacity-30 animate-pulse" />
+          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/20 rounded-full mix-blend-screen filter blur-3xl opacity-40 animate-pulse" />
+          <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-secondary/20 rounded-full mix-blend-screen filter blur-3xl opacity-40 animate-pulse" />
         </div>
 
         {/* Content */}
-        <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-          <h1 className="text-5xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary animate-pulse leading-tight">
-            KIFZLDEV BOT CLOUD
+        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+          <div className="mb-3 inline-block">
+            <div className="text-xs sm:text-sm font-mono px-3 py-1 rounded-full border border-primary/50 bg-primary/10 text-primary">
+              🚀 BOT HOSTING PLATFORM
+            </div>
+          </div>
+          
+          <h1 className="text-6xl sm:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-primary drop-shadow-lg leading-none mb-4 tracking-tight">
+            KIFZLDEV<br/>BOT CLOUD
           </h1>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed -mt-1">
-            Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya - dari deployment otomatis sampai monitoring 24/7. Fokus ke logika bot, biarkan kami yang handle infrastructure.
+          
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-6">
+            Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya—dari deployment otomatis sampai monitoring 24/7.
           </p>
+          
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button 
+              onClick={() => setShowLoginModal(true)}
+              className="neon-glow-purple px-8 py-6 text-lg font-semibold"
+              data-testid="button-hero-login"
+            >
+              🚀 Mulai Sekarang
+            </Button>
+            <Button 
+              onClick={() => setLocation("/dokumentasi")}
+              variant="outline"
+              className="px-8 py-6 text-lg font-semibold"
+              data-testid="button-hero-docs"
+            >
+              📚 Pelajari Lebih Lanjut
+            </Button>
+          </div>
         </div>
       </section>
 
