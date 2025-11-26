@@ -176,29 +176,6 @@ export default function Landing() {
               Platform hosting bot Telegram modern dengan deployment otomatis, dual version (NodeJS & Python), dan sistem keamanan berlapis
             </p>
           </div>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Button
-              onClick={() => {
-                setShowLoginModal(true);
-                setLoginStep("method");
-              }}
-              className="neon-glow-purple px-8 py-6 text-lg font-semibold"
-              size="lg"
-              data-testid="button-login-main"
-            >
-              🔐 Mulai Sekarang
-            </Button>
-            <Button
-              onClick={() => setLocation("/dokumentasi")}
-              variant="outline"
-              className="border-secondary px-8 py-6 text-lg font-semibold"
-              size="lg"
-              data-testid="button-docs-main"
-            >
-              📚 Dokumentasi
-            </Button>
-          </div>
         </div>
       </section>
 
