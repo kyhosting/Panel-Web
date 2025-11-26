@@ -67,6 +67,9 @@ export class MemStorage implements IStorage {
     const user: User = { 
       ...insertUser, 
       id,
+      email: insertUser.email ?? null,
+      telegramId: insertUser.telegramId ?? null,
+      googleId: insertUser.googleId ?? null,
       premium: insertUser.premium ?? false,
       createdAt: new Date()
     };
@@ -104,6 +107,7 @@ export class MemStorage implements IStorage {
     const bot: Bot = { 
       ...insertBot, 
       id,
+      version: insertBot.version ?? 1,
       status: "stopped",
       pid: null,
       folderPath: null,

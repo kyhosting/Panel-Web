@@ -59,6 +59,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     })
   );
 
+  // Session timeout middleware - redirect to login if session invalid
+  app.use((req, res, next) => {
+    if (req.session.userId && !req.user) {
+      req.session.destroy((err) => {
+        if (!err) {
+          res.status(401).json({ message: "Session expired. Please login again." });
+        } else {
+          next();
+        }
+      });
+    } else {
+      next();
+    }
+  });
+
   // Initialize Passport
   app.use(passport.initialize());
   app.use(passport.session());
@@ -261,6 +276,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.getUser(userId);
       if (!user) {
         return res.status(404).json({ message: "User not found" });
+      }
+
+      // Check for duplicate bot token - delete old bot first
+      const userBots = await storage.getBotsByUserId(userId);
+      const existingBot = userBots.find(b => b.botToken === botToken);
+      if (existingBot) {
+        await processManager.stopBot(existingBot);
+        await storage.deleteBot(existingBot.id);
+        console.log(`Deleted old bot with same token: ${existingBot.id}`);
       }
 
       // Determine version based on premium status
