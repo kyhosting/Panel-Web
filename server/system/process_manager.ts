@@ -55,7 +55,7 @@ class ProcessManager {
    */
   private async installDependencies(folder: string, version: 1 | 2): Promise<void> {
     return new Promise((resolve, reject) => {
-      const command = version === 1 ? "npm install" : "pip install -r requirements.txt";
+      const command = version === 1 ? "npm install" : "pip3 install --user -r requirements.txt";
       const timeout = version === 1 ? 120000 : 60000; // 2 min for npm, 1 min for pip
       const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
 

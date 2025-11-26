@@ -48,7 +48,8 @@ import {
   X,
   Play,
   Square,
-  Zap
+  Zap,
+  Copy
 } from "lucide-react";
 import type { Bot as BotType, User as UserType, UpgradeRequest } from "@shared/schema";
 
