@@ -385,41 +385,41 @@ function AdminContent() {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
-          <Card className="glassmorphism">
-            <CardHeader>
-              <CardTitle>Deploy V2 Bot</CardTitle>
-              <CardDescription>Activate premium V2 Python bot for users</CardDescription>
-            </CardHeader>
-            <CardContent className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground mb-2">Quickly deploy V2 bot by entering user ID, bot token, and Telegram ID</p>
-              </div>
-              <DeployV2Modal />
-            </CardContent>
-          </Card>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Card className="glassmorphism">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Crown className="h-5 w-5 text-primary" />
+                  Deploy V2 Bot
+                </CardTitle>
+                <CardDescription>Activate premium V2 Python bot</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground mb-4">Quick deploy by entering user ID, bot token, and Telegram ID</p>
+                <DeployV2Modal />
+              </CardContent>
+            </Card>
 
-          <Card className="glassmorphism">
-            <CardHeader>
-              <CardTitle>System Status</CardTitle>
-              <CardDescription>Platform health overview</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between py-2 border-b border-border">
-                <span className="text-muted-foreground">Server Status</span>
-                <Badge variant="default" className="bg-green-500/20 text-green-400 border-green-500/50">
-                  Online
-                </Badge>
-              </div>
-              <div className="flex items-center justify-between py-2 border-b border-border">
-                <span className="text-muted-foreground">V1 Repository</span>
-                <code className="text-xs font-mono text-secondary">kyhosting/Fzl-bot</code>
-              </div>
-              <div className="flex items-center justify-between py-2">
-                <span className="text-muted-foreground">V2 Repository</span>
-                <code className="text-xs font-mono text-secondary">kyhosting/Kifzlbot</code>
-              </div>
-            </CardContent>
-          </Card>
+            <Card className="glassmorphism">
+              <CardHeader>
+                <CardTitle>System Status</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Server</span>
+                  <Badge className="bg-green-500/20 text-green-400">Online</Badge>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">V1 Repo</span>
+                  <code className="text-xs font-mono text-secondary">kyhosting/Fzl-bot</code>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">V2 Repo</span>
+                  <code className="text-xs font-mono text-secondary">kyhosting/Kifzlbot</code>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </TabsContent>
 
         <TabsContent value="users">
