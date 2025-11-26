@@ -147,6 +147,115 @@ function UpgradeModal({ request, onSuccess }: { request: UpgradeRequest; onSucce
   );
 }
 
+function DeployV2Modal() {
+  const [open, setOpen] = useState(false);
+  const [userId, setUserId] = useState("");
+  const [botToken, setBotToken] = useState("");
+  const [telegramId, setTelegramId] = useState("");
+  const { toast } = useToast();
+
+  const deployMutation = useMutation({
+    mutationFn: async (data: { userId: string; botToken: string; telegramId: string }) => {
+      return await apiRequest("POST", "/api/admin/upgrade", data);
+    },
+    onSuccess: () => {
+      setOpen(false);
+      setUserId("");
+      setBotToken("");
+      setTelegramId("");
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/bots"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast({
+        title: "V2 Bot Deployed",
+        description: "Bot V2 successfully activated for user",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Deployment Failed",
+        description: error.message || "Failed to deploy V2 bot",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    deployMutation.mutate({ userId, botToken, telegramId });
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button className="neon-glow-purple" size="lg" data-testid="button-deploy-v2-modal">
+          <Crown className="h-4 w-4 mr-2" />
+          Deploy V2 Bot
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="glassmorphism border-primary/30">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            <Zap className="h-5 w-5 text-primary" />
+            Deploy V2 Python Bot
+          </DialogTitle>
+          <DialogDescription>
+            Activate premium V2 bot for a user
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="v2-user-id">User ID</Label>
+            <Input
+              id="v2-user-id"
+              placeholder="Paste user ID"
+              value={userId}
+              onChange={(e) => setUserId(e.target.value)}
+              required
+              data-testid="input-v2-user-id"
+              className="bg-input font-mono text-sm"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="v2-bot-token">Bot Token</Label>
+            <Input
+              id="v2-bot-token"
+              placeholder="123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
+              value={botToken}
+              onChange={(e) => setBotToken(e.target.value)}
+              required
+              data-testid="input-v2-bot-token"
+              className="bg-input font-mono text-sm"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="v2-telegram-id">Bot Owner Telegram ID</Label>
+            <Input
+              id="v2-telegram-id"
+              placeholder="123456789"
+              value={telegramId}
+              onChange={(e) => setTelegramId(e.target.value)}
+              required
+              data-testid="input-v2-telegram-id"
+              className="bg-input font-mono"
+            />
+          </div>
+
+          <Button
+            type="submit"
+            className="w-full neon-glow-purple"
+            disabled={deployMutation.isPending}
+            data-testid="button-confirm-deploy-v2"
+          >
+            {deployMutation.isPending ? "Deploying..." : "Activate V2 Bot"}
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 function AdminContent() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState("overview");
@@ -276,6 +385,19 @@ function AdminContent() {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
+          <Card className="glassmorphism">
+            <CardHeader>
+              <CardTitle>Deploy V2 Bot</CardTitle>
+              <CardDescription>Activate premium V2 Python bot for users</CardDescription>
+            </CardHeader>
+            <CardContent className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted-foreground mb-2">Quickly deploy V2 bot by entering user ID, bot token, and Telegram ID</p>
+              </div>
+              <DeployV2Modal />
+            </CardContent>
+          </Card>
+
           <Card className="glassmorphism">
             <CardHeader>
               <CardTitle>System Status</CardTitle>
