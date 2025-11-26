@@ -569,6 +569,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Delete bot (admin)
+  app.delete("/api/admin/bot/:id", requireAdmin, async (req, res) => {
+    try {
+      const bot = await storage.getBot(req.params.id);
+      if (!bot) {
+        return res.status(404).json({ message: "Bot not found" });
+      }
+
+      // Stop bot process
+      await processManager.stopBot(bot);
+
+      // Delete from database
+      await storage.deleteBot(bot.id);
+
+      res.json({ message: "Bot deleted successfully" });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   // ============ DEBUG ============
 
   app.get("/api/debug/session", (req, res) => {
