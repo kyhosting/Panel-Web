@@ -95,18 +95,6 @@ function updateJsConfig(content: string, botToken: string, telegramId: string): 
     /token\s*[:=]\s*["'][^"']*["']/gi,
   ];
 
-  // Common patterns for owner/telegram ID (must be array with .includes())
-  const ownerPatterns = [
-    /owner\s*[:=]\s*\[[^\]]*\]/gi,  // array format
-    /OWNER_ID\s*[:=]\s*\[[^\]]*\]/gi,
-    /TELEGRAM_ID\s*[:=]\s*\[[^\]]*\]/gi,
-    /owner\s*[:=]\s*["']?\d*["']?/gi,
-    /OWNER_ID\s*[:=]\s*["']?\d*["']?/gi,
-    /ownerId\s*[:=]\s*["']?\d*["']?/gi,
-    /TELEGRAM_ID\s*[:=]\s*["']?\d*["']?/gi,
-    /ADMIN_ID\s*[:=]\s*["']?\d*["']?/gi,
-  ];
-
   for (const pattern of tokenPatterns) {
     if (pattern.test(content)) {
       content = content.replace(pattern, (match) => {
@@ -117,20 +105,18 @@ function updateJsConfig(content: string, botToken: string, telegramId: string): 
     }
   }
 
-  for (const pattern of ownerPatterns) {
-    if (pattern.test(content)) {
-      content = content.replace(pattern, (match) => {
-        const key = match.split(/[:=]/)[0].trim();
-        // Check if it's array format
-        if (match.includes("[")) {
-          return `${key}: ["${telegramId}"]`;
-        } else {
-          return `${key}: ["${telegramId}"]`;
-        }
-      });
-      break;
-    }
-  }
+  // Replace owner field - MUST be array format for .includes() to work
+  // Pattern 1: owner: [anything] or OWNER_ID: [anything] etc
+  content = content.replace(
+    /\b(owner|OWNER_ID|TELEGRAM_ID|ownerId)\s*:\s*\[[^\]]*\]/gi,
+    `$1: ["${telegramId}"]`
+  );
+
+  // Pattern 2: owner: "number" or owner: 'number' - convert to array
+  content = content.replace(
+    /\b(owner|OWNER_ID|TELEGRAM_ID|ownerId)\s*:\s*["']?\d+["']?/gi,
+    `$1: ["${telegramId}"]`
+  );
 
   return content;
 }
