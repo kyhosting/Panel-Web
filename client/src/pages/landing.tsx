@@ -178,26 +178,19 @@ export default function Landing() {
             KIFZLDEV<br/>BOT CLOUD
           </h1>
           
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-6">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-8">
             Platform hosting bot Telegram yang bikin segalanya jadi mudah. Cukup upload bot Anda, kami yang urus semuanya—dari deployment otomatis sampai monitoring 24/7.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button 
-              onClick={() => setShowLoginModal(true)}
-              className="neon-glow-purple px-8 py-6 text-lg font-semibold"
-              data-testid="button-hero-login"
-            >
-              🚀 Mulai Sekarang
-            </Button>
-            <Button 
-              onClick={() => setLocation("/dokumentasi")}
-              variant="outline"
-              className="px-8 py-6 text-lg font-semibold"
-              data-testid="button-hero-docs"
-            >
-              📚 Pelajari Lebih Lanjut
-            </Button>
+          <div className="flex flex-col items-center gap-4 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <div className="h-0.5 w-8 bg-gradient-to-r from-primary/0 to-primary/50" />
+              <span>Klik menu ⋮ di atas untuk login</span>
+              <div className="h-0.5 w-8 bg-gradient-to-l from-primary/0 to-primary/50" />
+            </div>
+            <div className="text-xs text-muted-foreground/60 max-w-sm">
+              Atau scroll ke bawah untuk lihat fitur-fitur platform kami
+            </div>
           </div>
         </div>
       </section>
