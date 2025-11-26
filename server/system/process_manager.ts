@@ -53,21 +53,29 @@ class ProcessManager {
   private async installDependencies(folder: string, version: 1 | 2): Promise<void> {
     return new Promise((resolve, reject) => {
       const command = version === 1 ? "npm install" : "pip install -r requirements.txt";
-      const options = { cwd: folder, shell: "/bin/bash" as any };
+      const timeout = version === 1 ? 120000 : 60000; // 2 min for npm, 1 min for pip
+      const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
 
-      console.log(`Installing dependencies: ${command}`);
+      console.log(`[${version === 1 ? "V1" : "V2"}] Installing dependencies: ${command} in ${folder}`);
 
-      exec(command, options, (error: any, stdout: any, stderr: any) => {
+      const proc = exec(command, options, (error: any, stdout: any, stderr: any) => {
         if (error) {
-          console.error(`Install error: ${error.message}`);
-          // Don't fail for warnings, only real errors
-          if (stderr && stderr.includes("ERR!")) {
-            reject(new Error(`Dependency install failed: ${stderr.slice(0, 500)}`));
-            return;
-          }
+          console.error(`[${version === 1 ? "V1" : "V2"}] Install error: ${error.message}`);
+          console.error(`[${version === 1 ? "V1" : "V2"}] STDERR: ${stderr}`);
+          reject(new Error(`Dependency install failed: ${error.message}`));
+          return;
         }
-        console.log(`Dependencies installed for ${folder}`);
+        console.log(`[${version === 1 ? "V1" : "V2"}] Dependencies installed successfully for ${folder}`);
+        if (stdout) console.log(`[${version === 1 ? "V1" : "V2"}] Install output: ${stdout.slice(0, 200)}`);
         resolve();
+      });
+
+      // Log output in real time
+      proc.stdout?.on("data", (data) => {
+        console.log(`[${version === 1 ? "V1" : "V2"}] Install: ${data.toString().trim()}`);
+      });
+      proc.stderr?.on("data", (data) => {
+        console.log(`[${version === 1 ? "V1" : "V2"}] Install output: ${data.toString().trim()}`);
       });
     });
   }
@@ -93,33 +101,34 @@ class ProcessManager {
     }
 
     if (!entryPoint) {
-      throw new Error(`No entry point found in ${folder}`);
+      throw new Error(`No entry point found in ${folder}. Available files: ${fs.readdirSync(folder).join(", ")}`);
     }
 
     const command = version === 1 ? "node" : "python3";
     const args = [entryPoint];
 
-    console.log(`Starting bot: ${command} ${args.join(" ")} in ${folder}`);
+    console.log(`[${version === 1 ? "V1" : "V2"}] Starting bot ${botId}: ${command} ${args.join(" ")} in ${folder}`);
 
     const proc = spawn(command, args, {
       cwd: folder,
       detached: false,
       stdio: ["ignore", "pipe", "pipe"],
+      env: { ...process.env, BOT_TOKEN: botId },
     });
 
     // Handle spawn error (e.g., command not found)
     proc.on("error", (err: any) => {
       console.error(`[${botId}] Spawn error: ${err.message}`);
-      throw new Error(`Failed to start bot: ${err.message}`);
+      // Don't throw here - let the process handle it via exit event
     });
 
     // Handle output
     proc.stdout?.on("data", (data) => {
-      console.log(`[${botId}] ${data.toString().trim()}`);
+      console.log(`[${botId}] STDOUT: ${data.toString().trim()}`);
     });
 
     proc.stderr?.on("data", (data) => {
-      console.error(`[${botId}] ERR: ${data.toString().trim()}`);
+      console.log(`[${botId}] STDERR: ${data.toString().trim()}`);
     });
 
     // Handle exit
