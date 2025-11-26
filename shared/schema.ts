@@ -22,7 +22,7 @@ export const bots = pgTable("bots", {
   botToken: text("bot_token").notNull(),
   telegramId: text("telegram_id").notNull(),
   version: integer("version").notNull().default(1), // 1 = NodeJS, 2 = Python
-  status: text("status").notNull().default("stopped"), // running, stopped, error
+  status: text("status").notNull().default("stopped"), // running, stopped, error, awaiting_setup
   pid: integer("pid"),
   folderPath: text("folder_path"),
   restartCount: integer("restart_count").notNull().default(0),

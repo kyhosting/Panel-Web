@@ -476,13 +476,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         version: 2,
       });
 
-      // Deploy V2 bot
-      const result = await processManager.deployBot(v2Bot, { ...user, premium: true });
+      // V2: Set status to awaiting_setup (user deploys manually)
       await storage.updateBot(v2Bot.id, {
-        status: "running",
-        folderPath: result.folderPath,
-        pid: result.pid,
-        lastStarted: new Date(),
+        status: "awaiting_setup",
       });
 
       // Update user to premium
