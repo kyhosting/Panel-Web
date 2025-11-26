@@ -180,95 +180,71 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <div className="space-y-8">
+      <section className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div className="space-y-6">
           {/* Intro */}
           <div className="text-center space-y-2">
             <h2 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
               ✨ Kenapa Developer Pilih KIFZLDEV BOT CLOUD?
             </h2>
-            <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base text-muted-foreground max-w-2xl mx-auto">
               Kami bikin semua hal yang biasanya bikin stress jadi super mudah. Deployment, security, monitoring - semuanya sudah kami handle untuk Anda.
             </p>
           </div>
 
-          {/* Main Benefits - Grid */}
-          <div className="grid md:grid-cols-2 gap-4">
+          {/* Main Benefits - Single Column */}
+          <div className="space-y-3">
             {/* Feature 1 */}
-            <div className="p-4 rounded-lg border border-primary/30 glassmorphism">
-              <div className="flex gap-3 items-start">
-                <Zap className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-sm mb-1">Deploy Bot dalam Detik, Bukan Jam</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Cukup klik "Buat Bot", masukkan token, dan deploy otomatis. Repository di-clone, dependencies ter-install, bot jalan. Detik, bukan jam.
-                  </p>
-                </div>
+            <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
+              <Zap className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-sm mb-0.5">⚡ Deploy Bot dalam Detik, Bukan Jam</h3>
+                <p className="text-sm text-muted-foreground leading-snug">Cukup klik "Buat Bot", masukkan token, dan deploy otomatis. Repository di-clone, dependencies ter-install, bot jalan. Detik, bukan jam.</p>
               </div>
             </div>
 
             {/* Feature 2 */}
-            <div className="p-4 rounded-lg border border-secondary/30 glassmorphism">
-              <div className="flex gap-3 items-start">
-                <Server className="h-5 w-5 text-secondary flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-sm mb-1">Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    V1 gratis sudah powerful. Bot berkembang? Upgrade ke V2 Python. Tinggal request, kami approve, selesai. Fleksibel sesuai kebutuhan.
-                  </p>
-                </div>
+            <div className="flex gap-3 p-3 rounded-lg border border-secondary/30 glassmorphism hover:border-secondary/60 transition">
+              <Server className="h-6 w-6 text-secondary flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-sm mb-0.5">🎯 Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
+                <p className="text-sm text-muted-foreground leading-snug">V1 gratis sudah powerful. Bot berkembang? Upgrade ke V2 Python. Tinggal request, kami approve, selesai. Fleksibel sesuai kebutuhan.</p>
               </div>
             </div>
 
             {/* Feature 3 */}
-            <div className="p-4 rounded-lg border border-primary/30 glassmorphism">
-              <div className="flex gap-3 items-start">
-                <Shield className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-sm mb-1">Security Bukan Sekedar Fitur, Tapi Standar</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Bot terisolasi di container terpisah. Enkripsi end-to-end, password di-hash enterprise, monitoring 24/7. Sudah aman dari awal.
-                  </p>
-                </div>
+            <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
+              <Shield className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-sm mb-0.5">🔒 Security Bukan Sekedar Fitur, Tapi Standar</h3>
+                <p className="text-sm text-muted-foreground leading-snug">Bot terisolasi di container terpisah. Enkripsi end-to-end, password di-hash enterprise, monitoring 24/7. Sudah aman dari awal.</p>
               </div>
             </div>
 
             {/* Feature 4 */}
-            <div className="p-4 rounded-lg border border-secondary/30 glassmorphism">
-              <div className="flex gap-3 items-start">
-                <Cpu className="h-5 w-5 text-secondary flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-sm mb-1">Bot Crash? Auto-Restart dalam Detik</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Bot crash, sistem auto-detect dan restart. Anda fokus, bot tetap running. Dashboard selalu ada untuk cek history dan error log.
-                  </p>
-                </div>
+            <div className="flex gap-3 p-3 rounded-lg border border-secondary/30 glassmorphism hover:border-secondary/60 transition">
+              <Cpu className="h-6 w-6 text-secondary flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-sm mb-0.5">🔄 Bot Crash? Auto-Restart dalam Detik</h3>
+                <p className="text-sm text-muted-foreground leading-snug">Bot crash, sistem auto-detect dan restart. Anda fokus, bot tetap running. Dashboard selalu ada untuk cek history dan error log.</p>
               </div>
             </div>
 
             {/* Feature 5 */}
-            <div className="p-4 rounded-lg border border-primary/30 glassmorphism">
-              <div className="flex gap-3 items-start">
-                <Bot className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-sm mb-1">Login Mudah dengan Dua Pilihan Aman</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Pakai Google atau Email + OTP via Telegram. Keduanya super cepat, aman, dan tidak perlu hafal password rumit. Pilih yang cocok.
-                  </p>
-                </div>
+            <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
+              <Bot className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-sm mb-0.5">🔐 Login Mudah dengan Dua Pilihan Aman</h3>
+                <p className="text-sm text-muted-foreground leading-snug">Pakai Google atau Email + OTP via Telegram. Keduanya super cepat, aman, dan tidak perlu hafal password rumit. Pilih yang cocok.</p>
               </div>
             </div>
 
             {/* Feature 6 */}
-            <div className="p-4 rounded-lg border border-secondary/30 glassmorphism">
-              <div className="flex gap-3 items-start">
-                <CheckCircle2 className="h-5 w-5 text-secondary flex-shrink-0 mt-0.5" />
-                <div>
-                  <h3 className="font-semibold text-sm mb-1">Dashboard Simpel, Semua yang Perlu Ada</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Daftar bot, start/stop/restart, log debugging, monitoring performa. Satu tempat rapi dan intuitif. Bahkan pemula langsung paham.
-                  </p>
-                </div>
+            <div className="flex gap-3 p-3 rounded-lg border border-secondary/30 glassmorphism hover:border-secondary/60 transition">
+              <CheckCircle2 className="h-6 w-6 text-secondary flex-shrink-0 mt-0.5" />
+              <div>
+                <h3 className="font-semibold text-sm mb-0.5">📊 Dashboard Simpel, Semua yang Perlu Ada</h3>
+                <p className="text-sm text-muted-foreground leading-snug">Daftar bot, start/stop/restart, log debugging, monitoring performa. Satu tempat rapi dan intuitif. Bahkan pemula langsung paham.</p>
               </div>
             </div>
           </div>
