@@ -1,0 +1,225 @@
+import { spawn, ChildProcess, exec } from "child_process";
+import path from "path";
+import fs from "fs";
+import type { Bot, User } from "@shared/schema";
+import { cloneRepository, getBotFolderPath } from "./system_github";
+import { updateConfig } from "./system_autobind";
+import { notifyAdmin } from "./system_notifications";
+
+interface BotProcess {
+  botId: string;
+  process: ChildProcess;
+  restartCount: number;
+  lastRestart: Date;
+}
+
+class ProcessManager {
+  private processes: Map<string, BotProcess> = new Map();
+  private maxRestarts = 10;
+
+  /**
+   * Deploy a new bot (clone, configure, install, start)
+   */
+  async deployBot(bot: Bot, user: User): Promise<{ folderPath: string; pid: number }> {
+    const folderPath = getBotFolderPath(bot.userId, bot.id);
+    const version = user.premium ? 2 : 1;
+
+    console.log(`Deploying bot ${bot.id} (V${version}) to ${folderPath}...`);
+
+    // Clone repository
+    const cloneResult = await cloneRepository(version, folderPath);
+    if (!cloneResult.success) {
+      throw new Error(cloneResult.error || "Failed to clone repository");
+    }
+
+    // Update config
+    const configResult = await updateConfig(folderPath, bot.botToken, bot.telegramId, version);
+    if (!configResult.success) {
+      throw new Error(configResult.error || "Failed to update config");
+    }
+
+    // Install dependencies
+    await this.installDependencies(folderPath, version);
+
+    // Start the bot
+    const pid = await this.startBot(bot.id, folderPath, version);
+
+    return { folderPath, pid };
+  }
+
+  /**
+   * Install dependencies for bot
+   */
+  private async installDependencies(folder: string, version: 1 | 2): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const command = version === 1 ? "npm install" : "pip install -r requirements.txt";
+      const options = { cwd: folder, shell: true };
+
+      console.log(`Installing dependencies: ${command}`);
+
+      exec(command, options, (error, stdout, stderr) => {
+        if (error) {
+          console.error(`Install error: ${error.message}`);
+          // Don't fail for warnings, only real errors
+          if (stderr && stderr.includes("ERR!")) {
+            reject(new Error(`Dependency install failed: ${stderr.slice(0, 500)}`));
+            return;
+          }
+        }
+        console.log(`Dependencies installed for ${folder}`);
+        resolve();
+      });
+    });
+  }
+
+  /**
+   * Start a bot process
+   */
+  private async startBot(botId: string, folder: string, version: 1 | 2): Promise<number> {
+    // Stop existing process if any
+    await this.stopBotById(botId);
+
+    // Determine entry point
+    const entryPoints = version === 1 
+      ? ["index.js", "main.js", "bot.js", "app.js"]
+      : ["main.py", "bot.py", "app.py", "run.py"];
+
+    let entryPoint = "";
+    for (const file of entryPoints) {
+      if (fs.existsSync(path.join(folder, file))) {
+        entryPoint = file;
+        break;
+      }
+    }
+
+    if (!entryPoint) {
+      throw new Error(`No entry point found in ${folder}`);
+    }
+
+    const command = version === 1 ? "node" : "python3";
+    const args = [entryPoint];
+
+    console.log(`Starting bot: ${command} ${args.join(" ")} in ${folder}`);
+
+    const proc = spawn(command, args, {
+      cwd: folder,
+      detached: false,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    // Handle output
+    proc.stdout?.on("data", (data) => {
+      console.log(`[${botId}] ${data.toString().trim()}`);
+    });
+
+    proc.stderr?.on("data", (data) => {
+      console.error(`[${botId}] ERR: ${data.toString().trim()}`);
+    });
+
+    // Handle exit
+    proc.on("exit", async (code) => {
+      console.log(`Bot ${botId} exited with code ${code}`);
+      const botProcess = this.processes.get(botId);
+      
+      if (botProcess && code !== 0) {
+        // Auto-restart logic
+        if (botProcess.restartCount < this.maxRestarts) {
+          console.log(`Auto-restarting bot ${botId} (attempt ${botProcess.restartCount + 1}/${this.maxRestarts})`);
+          setTimeout(async () => {
+            try {
+              await this.startBot(botId, folder, version);
+              botProcess.restartCount++;
+              botProcess.lastRestart = new Date();
+            } catch (err) {
+              console.error(`Failed to restart bot ${botId}:`, err);
+            }
+          }, 5000);
+        } else {
+          // Notify admin of excessive restarts
+          await notifyAdmin(`BOT_ERROR: Bot ${botId} exceeded max restarts (${this.maxRestarts})`);
+        }
+      }
+    });
+
+    // Store process reference
+    this.processes.set(botId, {
+      botId,
+      process: proc,
+      restartCount: 0,
+      lastRestart: new Date(),
+    });
+
+    return proc.pid || 0;
+  }
+
+  /**
+   * Stop a bot by Bot object
+   */
+  async stopBot(bot: Bot): Promise<void> {
+    await this.stopBotById(bot.id);
+  }
+
+  /**
+   * Stop a bot by ID
+   */
+  private async stopBotById(botId: string): Promise<void> {
+    const botProcess = this.processes.get(botId);
+    if (botProcess) {
+      try {
+        botProcess.process.kill("SIGTERM");
+        // Give it time to gracefully shut down
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        if (!botProcess.process.killed) {
+          botProcess.process.kill("SIGKILL");
+        }
+      } catch (err) {
+        console.error(`Error stopping bot ${botId}:`, err);
+      }
+      this.processes.delete(botId);
+    }
+  }
+
+  /**
+   * Restart a bot
+   */
+  async restartBot(bot: Bot, user: User): Promise<void> {
+    const folderPath = bot.folderPath || getBotFolderPath(bot.userId, bot.id);
+    const version = user.premium ? 2 : 1;
+
+    if (!fs.existsSync(folderPath)) {
+      // Need to redeploy
+      await this.deployBot(bot, user);
+    } else {
+      await this.startBot(bot.id, folderPath, version);
+    }
+  }
+
+  /**
+   * Stop all bots for a user
+   */
+  async stopAllUserBots(userId: string): Promise<void> {
+    for (const [botId, botProcess] of this.processes) {
+      // We need to check if this bot belongs to the user
+      // For now, stop all bots that match the pattern
+      if (botId.includes(userId)) {
+        await this.stopBotById(botId);
+      }
+    }
+  }
+
+  /**
+   * Get running bot count
+   */
+  getRunningCount(): number {
+    return this.processes.size;
+  }
+
+  /**
+   * Check if a bot is running
+   */
+  isRunning(botId: string): boolean {
+    return this.processes.has(botId);
+  }
+}
+
+export const processManager = new ProcessManager();
