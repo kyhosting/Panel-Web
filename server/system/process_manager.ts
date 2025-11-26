@@ -53,11 +53,11 @@ class ProcessManager {
   private async installDependencies(folder: string, version: 1 | 2): Promise<void> {
     return new Promise((resolve, reject) => {
       const command = version === 1 ? "npm install" : "pip install -r requirements.txt";
-      const options = { cwd: folder, shell: true };
+      const options = { cwd: folder, shell: "/bin/bash" as any };
 
       console.log(`Installing dependencies: ${command}`);
 
-      exec(command, options, (error, stdout, stderr) => {
+      exec(command, options, (error: any, stdout: any, stderr: any) => {
         if (error) {
           console.error(`Install error: ${error.message}`);
           // Don't fail for warnings, only real errors
@@ -198,7 +198,8 @@ class ProcessManager {
    * Stop all bots for a user
    */
   async stopAllUserBots(userId: string): Promise<void> {
-    for (const [botId, botProcess] of this.processes) {
+    const entries = Array.from(this.processes.entries());
+    for (const [botId] of entries) {
       // We need to check if this bot belongs to the user
       // For now, stop all bots that match the pattern
       if (botId.includes(userId)) {
