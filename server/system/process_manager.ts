@@ -2,6 +2,7 @@ import { spawn, ChildProcess, exec } from "child_process";
 import path from "path";
 import fs from "fs";
 import type { Bot, User } from "@shared/schema";
+import type { IStorage } from "../storage";
 import { cloneRepository, getBotFolderPath } from "./system_github";
 import { updateConfig } from "./system_autobind";
 import { notifyAdmin } from "./system_notifications";
@@ -19,6 +20,11 @@ interface BotProcess {
 class ProcessManager {
   private processes: Map<string, BotProcess> = new Map();
   private maxRestarts = 10;
+  private storage: IStorage;
+
+  constructor(storage: IStorage) {
+    this.storage = storage;
+  }
 
   /**
    * Deploy a new bot (clone, configure, install, start)
@@ -151,6 +157,14 @@ class ProcessManager {
       const botProcess = this.processes.get(botId);
       
       if (botProcess && code !== 0) {
+        // Update bot status to error in database
+        try {
+          await this.storage.updateBot(botId, { status: "error" });
+          console.log(`[${botId}] Status updated to error in database`);
+        } catch (err) {
+          console.error(`Failed to update bot status to error: ${err}`);
+        }
+
         // Auto-restart logic
         if (botProcess.restartCount < this.maxRestarts) {
           console.log(`Auto-restarting bot ${botId} (attempt ${botProcess.restartCount + 1}/${this.maxRestarts})`);
