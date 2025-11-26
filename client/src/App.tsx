@@ -10,6 +10,10 @@ import Dashboard from "@/pages/dashboard";
 import AdminDashboard from "@/pages/admin";
 import AdminLogin from "@/pages/admin-login";
 import UpgradePage from "@/pages/upgrade";
+import Keamanan from "@/pages/keamanan";
+import Tentang from "@/pages/tentang";
+import Dokumentasi from "@/pages/dokumentasi";
+import Kontak from "@/pages/kontak";
 
 function Router() {
   return (
@@ -20,6 +24,10 @@ function Router() {
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/upgrade" component={UpgradePage} />
+      <Route path="/keamanan" component={Keamanan} />
+      <Route path="/tentang" component={Tentang} />
+      <Route path="/dokumentasi" component={Dokumentasi} />
+      <Route path="/kontak" component={Kontak} />
       <Route component={NotFound} />
     </Switch>
   );
