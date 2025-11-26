@@ -580,6 +580,122 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // ============ TEST ENDPOINTS (for automation testing) ============
+
+  // Auto-deploy test bots
+  app.post("/api/test/auto-deploy", async (req, res) => {
+    try {
+      const email = "autotest@example.com";
+      const telegramId = "8317563450";
+
+      // Create test user
+      let user = await storage.getUserByEmail(email);
+      if (!user) {
+        user = await storage.createUser({
+          email,
+          username: "autotest",
+          telegramId,
+          googleId: null,
+          premium: false,
+        });
+      }
+
+      // Set session
+      req.session.userId = user.id;
+
+      // Deploy Bot V1
+      const bot1: any = {
+        userId: user.id,
+        botName: "AutoTest-V1",
+        botToken: "8429453536:AAFAobtVPrBJm5ffs1kMMwiKfUACSL6M3nk",
+        telegramId,
+        version: 1,
+        status: "deploying",
+        id: `bot1-${Date.now()}`,
+        folderPath: null,
+        pid: null,
+        restartCount: 0,
+        lastStarted: new Date(),
+        createdAt: new Date(),
+      };
+
+      const createdBot1 = await storage.createBot({
+        userId: user.id,
+        botName: bot1.botName,
+        botToken: bot1.botToken,
+        telegramId,
+        version: 1,
+      });
+
+      // Deploy V1
+      let bot1Status = "error";
+      let bot1Error = "";
+      try {
+        const result = await processManager.deployBot(createdBot1, user);
+        await storage.updateBot(createdBot1.id, {
+          status: "running",
+          folderPath: result.folderPath,
+          pid: result.pid,
+          lastStarted: new Date(),
+        });
+        bot1Status = "running";
+      } catch (deployError: any) {
+        await storage.updateBot(createdBot1.id, { status: "error" });
+        bot1Error = deployError.message;
+      }
+
+      // Deploy Bot V2
+      const createdBot2 = await storage.createBot({
+        userId: user.id,
+        botName: "AutoTest-V2",
+        botToken: "8411014638:AAFfzvaOIwWK9_6JY784IuVRqCzgXGp1fwg",
+        telegramId,
+        version: 2,
+      });
+
+      let bot2Status = "error";
+      let bot2Error = "";
+      try {
+        const result = await processManager.deployBot(createdBot2, user);
+        await storage.updateBot(createdBot2.id, {
+          status: "running",
+          folderPath: result.folderPath,
+          pid: result.pid,
+          lastStarted: new Date(),
+        });
+        bot2Status = "running";
+      } catch (deployError: any) {
+        await storage.updateBot(createdBot2.id, { status: "error" });
+        bot2Error = deployError.message;
+      }
+
+      await notifyAdmin(`AUTO_TEST: Deployed test bots V1 (${bot1Status}) & V2 (${bot2Status})`);
+
+      res.json({
+        message: "Test deployment complete",
+        user: { id: user.id, email: user.email },
+        bots: [
+          {
+            name: "AutoTest-V1",
+            version: 1,
+            status: bot1Status,
+            botId: createdBot1.id,
+            error: bot1Error || null,
+          },
+          {
+            name: "AutoTest-V2",
+            version: 2,
+            status: bot2Status,
+            botId: createdBot2.id,
+            error: bot2Error || null,
+          },
+        ],
+      });
+    } catch (error: any) {
+      res.status(500).json({ message: error.message });
+    }
+  });
+
   // ============ KEEPALIVE ============
 
   app.get("/uptime", (req, res) => {
