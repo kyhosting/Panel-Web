@@ -3,6 +3,7 @@ import path from "path";
 import fs from "fs";
 import type { Bot, User } from "@shared/schema";
 import type { IStorage } from "../storage";
+import { storage } from "../storage";
 import { cloneRepository, getBotFolderPath } from "./system_github";
 import { updateConfig } from "./system_autobind";
 import { notifyAdmin } from "./system_notifications";
@@ -284,4 +285,4 @@ class ProcessManager {
   }
 }
 
-export const processManager = new ProcessManager();
+export const processManager = new ProcessManager(storage);
