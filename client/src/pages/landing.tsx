@@ -1,12 +1,71 @@
 import { useState } from "react";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Server, Bot, Zap, Shield, Cpu, CheckCircle2, AlignLeft, X } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { Server, Bot, Zap, Shield, Cpu, CheckCircle2, AlignLeft, X, Info } from "lucide-react";
 import { SiGoogle } from "react-icons/si";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function Landing() {
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [step, setStep] = useState<"email" | "otp">("email");
+  const [email, setEmail] = useState("");
+  const [telegramId, setTelegramId] = useState("");
+  const [otp, setOtp] = useState("");
+
+  const requestOtpMutation = useMutation({
+    mutationFn: async (data: { email: string; telegramId: string }) => {
+      return await apiRequest("POST", "/api/auth/email/request", data);
+    },
+    onSuccess: () => {
+      setStep("otp");
+      toast({ title: "✓ Kode OTP Terkirim", description: "Cek Telegram untuk kode verifikasi 6 digit" });
+    },
+    onError: (error: any) => {
+      toast({ title: "❌ Gagal", description: error.message || "Gagal mengirim OTP", variant: "destructive" });
+    },
+  });
+
+  const verifyOtpMutation = useMutation({
+    mutationFn: async (data: { email: string; otp: string }) => {
+      return await apiRequest("POST", "/api/auth/email/verify", data);
+    },
+    onSuccess: () => {
+      toast({ title: "✨ Berhasil Login", description: "Selamat datang di KIFZLDEV BOT CLOUD" });
+      setLocation("/dashboard");
+    },
+    onError: (error: any) => {
+      toast({ title: "❌ Verifikasi Gagal", description: error.message || "OTP tidak valid atau kadaluarsa", variant: "destructive" });
+      setOtp("");
+    },
+  });
+
+  const handleRequestOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !telegramId) {
+      toast({ title: "⚠️ Data Tidak Lengkap", description: "Masukkan email dan ID Telegram", variant: "destructive" });
+      return;
+    }
+    requestOtpMutation.mutate({ email, telegramId });
+  };
+
+  const handleVerifyOtp = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (otp.length !== 6) {
+      toast({ title: "⚠️ OTP Tidak Lengkap", description: "Masukkan kode 6 digit", variant: "destructive" });
+      return;
+    }
+    verifyOtpMutation.mutate({ email, otp });
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -46,16 +105,18 @@ export default function Landing() {
             </Button>
 
             <Button
-              asChild
+              onClick={() => {
+                setShowLoginModal(true);
+                setStep("email");
+                setMenuOpen(false);
+              }}
               className="w-full neon-glow-cyan border-secondary justify-start text-base font-semibold"
               variant="outline"
               size="lg"
               data-testid="menu-email-login"
             >
-              <Link href="/login">
-                <Bot className="mr-2 h-4 w-4" />
-                Login dengan Email
-              </Link>
+              <Bot className="mr-2 h-4 w-4" />
+              Login dengan Email
             </Button>
 
             <div className="border-t border-primary/20 pt-2 mt-2">
@@ -184,6 +245,144 @@ export default function Landing() {
           <p className="font-mono">KIFZLDEV BOT CLOUD © 2024 - Powered by KIFZLDEV</p>
         </div>
       </footer>
+
+      {/* Login Modal */}
+      {showLoginModal && (
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+          <Card className="glassmorphism w-full max-w-md border-primary/30">
+            <div className="flex items-center justify-between p-6 border-b border-primary/20">
+              <div>
+                <h2 className="text-2xl font-bold">
+                  {step === "email" ? "Login dengan Email" : "Verifikasi OTP"}
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                  {step === "email"
+                    ? "Masukkan email dan ID Telegram Anda"
+                    : "Masukkan kode 6 digit dari Telegram"}
+                </p>
+              </div>
+              <button
+                onClick={() => {
+                  setShowLoginModal(false);
+                  setStep("email");
+                  setEmail("");
+                  setTelegramId("");
+                  setOtp("");
+                }}
+                className="text-muted-foreground hover:text-foreground text-2xl"
+                data-testid="button-close-modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            <CardContent className="space-y-6 p-6">
+              {step === "email" ? (
+                <form onSubmit={handleRequestOtp} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="nama@email.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      data-testid="input-email"
+                      className="bg-input border-primary/30"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="telegram-id">ID Telegram</Label>
+                    <Input
+                      id="telegram-id"
+                      type="text"
+                      placeholder="123456789"
+                      value={telegramId}
+                      onChange={(e) => setTelegramId(e.target.value)}
+                      required
+                      data-testid="input-telegram-id"
+                      className="bg-input border-primary/30 font-mono"
+                    />
+                    <Alert className="bg-primary/10 border-primary/30">
+                      <Info className="h-4 w-4" />
+                      <AlertDescription className="text-xs">
+                        Dapatkan ID Telegram dari{" "}
+                        <a
+                          href="https://t.me/userinfobot"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-secondary hover:underline font-semibold"
+                        >
+                          @userinfobot
+                        </a>
+                      </AlertDescription>
+                    </Alert>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full neon-glow-purple"
+                    disabled={requestOtpMutation.isPending}
+                    data-testid="button-send-otp"
+                  >
+                    {requestOtpMutation.isPending ? "Mengirim..." : "Kirim Kode OTP"}
+                  </Button>
+                </form>
+              ) : (
+                <form onSubmit={handleVerifyOtp} className="space-y-4">
+                  <div className="space-y-3">
+                    <Label className="text-center block">Kode Verifikasi 6 Digit</Label>
+                    <div className="flex justify-center">
+                      <InputOTP
+                        maxLength={6}
+                        value={otp}
+                        onChange={setOtp}
+                        data-testid="input-otp"
+                      >
+                        <InputOTPGroup>
+                          <InputOTPSlot index={0} className="border-primary/50 text-lg" />
+                          <InputOTPSlot index={1} className="border-primary/50 text-lg" />
+                          <InputOTPSlot index={2} className="border-primary/50 text-lg" />
+                          <InputOTPSlot index={3} className="border-primary/50 text-lg" />
+                          <InputOTPSlot index={4} className="border-primary/50 text-lg" />
+                          <InputOTPSlot index={5} className="border-primary/50 text-lg" />
+                        </InputOTPGroup>
+                      </InputOTP>
+                    </div>
+                    <p className="text-xs text-muted-foreground text-center">
+                      Kode dikirim ke ID Telegram: <span className="font-mono text-foreground">{telegramId}</span>
+                    </p>
+                  </div>
+
+                  <Button
+                    type="submit"
+                    className="w-full neon-glow-purple"
+                    disabled={verifyOtpMutation.isPending}
+                    data-testid="button-verify-otp"
+                  >
+                    {verifyOtpMutation.isPending ? "Verifikasi..." : "Login Sekarang"}
+                  </Button>
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="w-full"
+                    onClick={() => {
+                      setStep("email");
+                      setOtp("");
+                    }}
+                    data-testid="button-back"
+                  >
+                    Kembali
+                  </Button>
+                </form>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   );
 }
