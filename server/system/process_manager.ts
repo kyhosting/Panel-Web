@@ -8,6 +8,9 @@ import { notifyAdmin } from "./system_notifications";
 
 interface BotProcess {
   botId: string;
+  botToken: string;
+  folder: string;
+  version: 1 | 2;
   process: ChildProcess;
   restartCount: number;
   lastRestart: Date;
@@ -42,7 +45,7 @@ class ProcessManager {
     await this.installDependencies(folderPath, version);
 
     // Start the bot
-    const pid = await this.startBot(bot.id, folderPath, version);
+    const pid = await this.startBot(bot, folderPath, version);
 
     return { folderPath, pid };
   }
@@ -83,7 +86,10 @@ class ProcessManager {
   /**
    * Start a bot process
    */
-  private async startBot(botId: string, folder: string, version: 1 | 2): Promise<number> {
+  private async startBot(bot: Bot, folder: string, version: 1 | 2): Promise<number> {
+    const botId = bot.id;
+    const botToken = bot.botToken;
+
     // Stop existing process if any
     await this.stopBotById(botId);
 
@@ -108,12 +114,13 @@ class ProcessManager {
     const args = [entryPoint];
 
     console.log(`[${version === 1 ? "V1" : "V2"}] Starting bot ${botId}: ${command} ${args.join(" ")} in ${folder}`);
+    console.log(`[${version === 1 ? "V1" : "V2"}] Bot token: ${botToken.slice(0, 10)}...`);
 
     const proc = spawn(command, args, {
       cwd: folder,
       detached: false,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, BOT_TOKEN: botId },
+      env: { ...process.env, BOT_TOKEN: botToken },
     });
 
     // Handle spawn error (e.g., command not found)
@@ -142,7 +149,22 @@ class ProcessManager {
           console.log(`Auto-restarting bot ${botId} (attempt ${botProcess.restartCount + 1}/${this.maxRestarts})`);
           setTimeout(async () => {
             try {
-              await this.startBot(botId, folder, version);
+              // Use stored bot info for restart
+              const mockBot: Bot = {
+                id: botProcess.botId,
+                botToken: botProcess.botToken,
+                userId: "",
+                botName: "",
+                telegramId: "",
+                version: botProcess.version,
+                status: "running",
+                pid: null,
+                restartCount: 0,
+                folderPath: botProcess.folder,
+                lastStarted: new Date(),
+                createdAt: new Date(),
+              };
+              await this.startBot(mockBot, botProcess.folder, botProcess.version);
               botProcess.restartCount++;
               botProcess.lastRestart = new Date();
             } catch (err) {
@@ -159,6 +181,9 @@ class ProcessManager {
     // Store process reference
     this.processes.set(botId, {
       botId,
+      botToken,
+      folder,
+      version,
       process: proc,
       restartCount: 0,
       lastRestart: new Date(),
@@ -205,7 +230,7 @@ class ProcessManager {
       // Need to redeploy
       await this.deployBot(bot, user);
     } else {
-      await this.startBot(bot.id, folderPath, version);
+      await this.startBot(bot, folderPath, version);
     }
   }
 
