@@ -1,0 +1,249 @@
+INSTRUKSI UNTUK REPLIT AI — BANGUN "KIFZLDEV BOT CLOUD" (FINAL, BAHASA INDONESIA)
+
+Tema: Full Dark Mode + Neon (ungu / cyan)
+Nama Aplikasi: KIFZLDEV BOT CLOUD
+Repos Bot:
+- VERSI 1 (NodeJS): https://github.com/kyhosting/Fzl-bot
+- VERSI 2 (Python): https://github.com/kyhosting/Kifzlbot
+
+Tujuan singkat:
+Buat platform web full-stack yang memungkinkan user register/login (Google OAuth + Email), verifikasi via **OTP dikirim lewat Bot Telegram** (tanpa API email), menambah & menjalankan bot V1 (NodeJS) otomatis, admin upgrade user ke V2 (Python) — saat di-upgrade V2 langsung deploy & aktif otomatis. Semua token & Telegram ID di-inject ke file config repo (config.js / config.py). Semua bot berjalan di folder terisolasi per user; user hanya melihat bot miliknya; admin melihat semua bot.
+
+ENV (wajib diset di Replit secrets):
+- ADMIN_TELEGRAM_ID (ID Telegram owner/admin)
+- ADMIN_NOTIFY_TOKEN (token bot Telegram untuk mengirim notifikasi & OTP)
+- APP_URL (URL Replit setelah run)
+- ADMIN_PASS (password admin sederhana)
+- GOOGLE_OAUTH_CLIENT_ID, GOOGLE_OAUTH_CLIENT_SECRET, GOOGLE_OAUTH_CALLBACK
+- (opsional) SMTP credentials jika fallback ingin disertakan
+
+Struktur file yang harus dibuat:
+/
+├─ server.js                     # NodeJS Express core
+├─ package.json
+├─ .env
+├─ /system/
+│   ├─ system_autobind.js        # update config.js / config.py
+│   ├─ process_manager.js        # start/stop/restart per-bot
+│   ├─ system_github.js          # clone/pull V1 & V2
+│   ├─ system_notifications.js   # kirim pesan Telegram (untuk notifikasi + OTP)
+│   ├─ system_user.js            # create user, user management
+│   └─ system_admin.js           # admin logic
+├─ /web/
+│   ├─ views/
+│   │   ├─ index.html
+│   │   ├─ login_email.html
+│   │   ├─ dashboard_user.html
+│   │   ├─ dashboard_admin.html
+│   │   └─ upgrade_qris.html
+│   ├─ public/
+│   │   ├─ css/style.css         # DARK + NEON
+│   │   └─ js/app.js
+├─ /bots/                        # tempat clone masing-bot per user
+├─ /data/
+│   ├─ users.json
+│   ├─ bots.json
+│   └─ upgrade_requests.json
+└─ README.md
+
+Aturan penting:
+- Jangan buat folder /commands/ — ikuti struktur repo yang di-clone.
+- System wajib men-**detect** file config di repo (config.js, .env, settings.py, config.py, dll) lalu menulis token & owner id sesuai format repo.
+- Semua permintaan API yang mengubah bot harus memeriksa kepemilikan (owner check). User hanya boleh mengelola bot miliknya sendiri.
+
+FLOW OTP VIA TELEGRAM (UTAMA — tanpa API email):
+1. Saat user register via email:
+   - Form meminta: email, dan **Telegram ID** (petunjuk: cara dapat Telegram ID via @userinfobot atau tombol "Dapatkan Telegram ID").
+   - Server generate OTP 6-digit, simpan hashed + expiry 5 menit.
+   - Kirim OTP ke Telegram ID tersebut menggunakan bot token `ADMIN_NOTIFY_TOKEN`:
+     API Telegram: https://api.telegram.org/bot<ADMIN_NOTIFY_TOKEN>/sendMessage
+     Pesan template:
+       "[KIFZLDEV BOT CLOUD] Kode Verifikasi Anda: 123456 (Berlaku 5 menit)"
+   - User masukkan OTP di web → server verifikasi → jika cocok buat akun dan login.
+2. Jika Telegram ID tidak disediakan user, jangan lanjut registrasi (tampilkan instruksi agar user ambil Telegram ID); user tidak bisa lanjut tanpa Telegram ID (karena kita wajib pakai Telegram OTP).
+
+AUTHENTICATION:
+- Google OAuth: /auth/google, /auth/google/callback (langusng login tanpa OTP)
+- Email + OTP: /auth/email/request (kirim OTP via Telegram), /auth/email/verify (verifikasi)
+
+ENDPOINTS & ALUR UTAMA (WAJIB)
+1) USER DASHBOARD:
+- GET /user/dashboard (authed) -> tampilkan USER_ID, USERNAME, EMAIL, status premium, daftar bot user
+- POST /api/user/addBot -> body { botName, botToken, telegramId, versionChoice }:
+  * Jika versionChoice == 1:
+    - Buat botId unik (BOT-<user>-<ts>)
+    - Buat folder /bots/<userId>/<botId>/
+    - system_github.clone(V1, folder)
+    - system_autobind.updateConfig(folder, token, telegramId, version=1)
+    - system_autobind.installDeps(folder, v1)
+    - process_manager.startBot(meta)
+    - simpan data di data/bots.json
+    - system_notifications.notifyAdmin("BOT_STARTED", data)
+    - kembalikan success
+  * Jika versionChoice == 2:
+    - Periksa users[userId].premium === true (hanya jika di-approve admin)
+    - Lakukan clone V2, update config.py, install pip, start python process (otomatis)
+- GET /api/user/bots -> list bot milik user (pastikan owner check)
+- POST /api/user/bot/:botId/restart, /stop, DELETE -> aksi untuk owner only
+
+2) QRIS UPGRADE:
+- GET /upgrade -> tampilkan QRIS image & tombol "Saya sudah bayar"
+- POST /api/upgrade/request -> simpan request ke data/upgrade_requests.json & notify admin:
+   "[PERMINTAAN UPGRADE V2] UserID:..., Username:..."
+
+3) ADMIN PANEL (/admin protected by ADMIN_PASS):
+- GET /admin/users -> list users
+- GET /admin/bots -> list all bots
+- GET /admin/upgrade_requests -> list pending
+- POST /admin/upgrade -> body { userId, botToken, telegramId } -> pipeline upgrade:
+  * process_manager.stopAll(userId) // stop semua v1 bot user
+  * system_github.clone(V2, targetFolder)
+  * system_autobind.updateConfig(targetFolder, botToken, telegramId, version=2)
+  * system_autobind.installDeps(targetFolder, v2) // pip install
+  * process_manager.startBot(meta v2)
+  * users[userId].premium = true (save)
+  * update data/bots.json
+  * notify user & admin via Telegram
+  * return success
+
+IMPLEMENTASI TEKNIS PENTING:
+- system_autobind.updateConfig(folder, token, telegramId, version):
+  * Deteksi nama file konfigurasi; backup file; overwrite atomically; return success/failure.
+- process_manager:
+  * Gunakan child_process.spawn untuk node & python; simpan pid di data/bots.json; auto-restart policy; jika gagal berkali2 notify admin.
+- system_notifications:
+  * Semua notifikasi (BOT_STARTED, BOT_ERROR, UPGRADE_REQUEST, UPGRADE_SUCCESS) dikirim via bot Telegram memakai ADMIN_NOTIFY_TOKEN ke ADMIN_TELEGRAM_ID; Template pesan jelas.
+- OTP Handling:
+  * Save hashed OTP + expiry (5 menit). Jika OTP benar -> hapus token sementara & buat user.
+  * Jika OTP gagal/expired -> beri pesan jelas.
+
+SECURITY:
+- Owner check di semua endpoint (server side)
+- Token disensor di UI (first6 + ****)
+- Admin panel dilindungi ADMIN_PASS
+- Anti-rename: setelah clone, scan repo apakah teks developer (KIFZLDEV) diubah -> jika ya -> abort deploy & notify admin.
+
+UI DESIGN (Dark + Neon):
+- Colors: bg #0a0a0a; neon purple #9b5cff; neon cyan #00eaff
+- Sidebar neon, card glass, tombol glow
+- Tampilkan daftar bot user di dashboard user (bot milik user saja)
+
+KEEPALIVE:
+- GET /uptime -> {status:"alive", time: timestamp}
+- run internal ping setiap 4 menit ke APP_URL/uptime
+
+ERROR HANDLING & EDGE CASE:
+- Jika clone gagal: rollback, notify admin
+- Jika config file tidak ditemukan: notify admin & abort
+- Jika install deps gagal: notify admin + log tail <=2000 chars
+- Save logs per bot di /data/logs/
+
+RUN:
+- Replit run command: node server.js
+- Pastikan Replit public
+- Setelah run dapatkan APP_URL dan set di env
+
+CATATAN TERAKHIR:
+- OTP dikirim melalui Bot Telegram; pastikan ADMIN_NOTIFY_TOKEN diset di environment.
+- User wajib memberi Telegram ID saat register agar OTP bisa dikirim.
+- Jangan buat /commands/
+- Ikuti instruksi detail di atas, buat semua file dan jalankan sampai server bekerja dan endpoint /uptime merespons.
+
+
+
+
+B. PROMPT MODULAR / DOKUMENTASI DEVELOPER (Ringkas & Terstruktur — Bahasa Indonesia)
+
+> Versi dokumentasi developer yang lebih ringkas dan mudah dibaca.
+
+
+
+Nama: KIFZLDEV BOT CLOUD
+Fungsi utama: Hosting multi-bot Telegram (V1 NodeJS, V2 Python). Login Google & Email; OTP dikirim via Bot Telegram.
+
+ENV yang perlu disiapkan:
+
+ADMIN_TELEGRAM_ID
+
+ADMIN_NOTIFY_TOKEN
+
+APP_URL
+
+ADMIN_PASS
+
+GOOGLE_OAUTH_CLIENT_ID
+
+GOOGLE_OAUTH_CLIENT_SECRET
+
+GOOGLE_OAUTH_CALLBACK
+
+
+Alur OTP (via Telegram Bot):
+
+1. User daftar via email → masukkan Telegram ID.
+
+
+2. Server generate OTP (6 digit), simpan hashed + expiry 5 menit.
+
+
+3. Server mengirim OTP ke Telegram ID memakai bot (ADMIN_NOTIFY_TOKEN).
+
+
+4. User masukkan OTP → server verifikasi → akun aktif.
+
+
+
+Flow Utama:
+
+User tambah V1 → clone V1 → inject config.js → npm install → start process → notifikasi admin.
+
+User minta upgrade (QRIS) → admin verifikasi → admin masuk admin panel → input userId + botToken + telegramId → sistem clone V2 → inject config.py → pip install → start V2 → update DB → notifikasi user & admin.
+
+
+Fungsi Kode Utama (file system/):
+
+system_autobind.js → update config file
+
+process_manager.js → start/stop/restart proses
+
+system_github.js → clone/pull repos
+
+system_notifications.js → kirim notifikasi & OTP via Telegram
+
+system_user.js → create user, manage users.json
+
+system_admin.js → admin actions
+
+
+Endpoints Penting:
+
+/auth/google, /auth/google/callback
+
+/auth/email/request, /auth/email/verify
+
+/user/dashboard
+
+/api/user/addBot
+
+/admin/* (upgrade endpoints)
+
+
+Keamanan:
+
+Owner-check setiap API
+
+Token masked di UI
+
+Anti-rename developer
+
+Logs per bot
+
+
+Keepalive:
+
+/uptime + internal ping ke APP_URL
+
+
+Run:
+
+node server.js
