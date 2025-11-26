@@ -54,33 +54,40 @@ class ProcessManager {
    * Install dependencies for bot
    */
   private async installDependencies(folder: string, version: 1 | 2): Promise<void> {
-    return new Promise((resolve, reject) => {
-      const command = version === 1 ? "npm install" : "pip3 install --user -r requirements.txt";
-      const timeout = version === 1 ? 120000 : 60000; // 2 min for npm, 1 min for pip
-      const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
+    if (version === 1) {
+      // Install npm dependencies for V1
+      return new Promise((resolve, reject) => {
+        const command = "npm install";
+        const timeout = 120000; // 2 min for npm
+        const options = { cwd: folder, shell: "/bin/bash" as any, timeout };
 
-      console.log(`[${version === 1 ? "V1" : "V2"}] Installing dependencies: ${command} in ${folder}`);
+        console.log(`[V1] Installing dependencies: ${command} in ${folder}`);
 
-      const proc = exec(command, options, (error: any, stdout: any, stderr: any) => {
-        if (error) {
-          console.error(`[${version === 1 ? "V1" : "V2"}] Install error: ${error.message}`);
-          console.error(`[${version === 1 ? "V1" : "V2"}] STDERR: ${stderr}`);
-          reject(new Error(`Dependency install failed: ${error.message}`));
-          return;
-        }
-        console.log(`[${version === 1 ? "V1" : "V2"}] Dependencies installed successfully for ${folder}`);
-        if (stdout) console.log(`[${version === 1 ? "V1" : "V2"}] Install output: ${stdout.slice(0, 200)}`);
-        resolve();
-      });
+        const proc = exec(command, options, (error: any, stdout: any, stderr: any) => {
+          if (error) {
+            console.error(`[V1] Install error: ${error.message}`);
+            console.error(`[V1] STDERR: ${stderr}`);
+            reject(new Error(`Dependency install failed: ${error.message}`));
+            return;
+          }
+          console.log(`[V1] Dependencies installed successfully for ${folder}`);
+          if (stdout) console.log(`[V1] Install output: ${stdout.slice(0, 200)}`);
+          resolve();
+        });
 
-      // Log output in real time
-      proc.stdout?.on("data", (data) => {
-        console.log(`[${version === 1 ? "V1" : "V2"}] Install: ${data.toString().trim()}`);
+        // Log output in real time
+        proc.stdout?.on("data", (data) => {
+          console.log(`[V1] Install: ${data.toString().trim()}`);
+        });
+        proc.stderr?.on("data", (data) => {
+          console.log(`[V1] Install output: ${data.toString().trim()}`);
+        });
       });
-      proc.stderr?.on("data", (data) => {
-        console.log(`[${version === 1 ? "V1" : "V2"}] Install output: ${data.toString().trim()}`);
-      });
-    });
+    } else {
+      // Skip pip dependencies for V2 (Python not available in this environment)
+      console.log(`[V2] Skipping dependency installation (Python environment not available)`);
+      return Promise.resolve();
+    }
   }
 
   /**

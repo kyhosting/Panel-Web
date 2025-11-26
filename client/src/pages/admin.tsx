@@ -356,6 +356,14 @@ function BotsSection() {
     },
   });
 
+  const deleteBotMutation = useMutation({
+    mutationFn: async (botId: string) => await apiRequest("DELETE", `/api/admin/bot/${botId}`),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/bots"] });
+      toast({ title: "✓ Bot dihapus" });
+    },
+  });
+
   return (
     <div className="p-8 space-y-8">
       <div className="space-y-2">
@@ -416,6 +424,9 @@ function BotsSection() {
                             <Play className="h-4 w-4" />
                           </Button>
                         )}
+                        <Button size="sm" variant="destructive" onClick={() => deleteBotMutation.mutate(bot.id)} data-testid={`button-admin-delete-${bot.id}`} title="Hapus bot" disabled={deleteBotMutation.isPending}>
+                          <X className="h-4 w-4" />
+                        </Button>
                       </div>
                     </TableCell>
                   </TableRow>
