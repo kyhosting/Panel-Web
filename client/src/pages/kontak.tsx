@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, MessageCircle, Github, Send } from "lucide-react";
+import { Mail, MessageCircle, Send } from "lucide-react";
 import { useState } from "react";
 
 export default function Kontak() {
@@ -151,30 +151,6 @@ export default function Kontak() {
             </Card>
           </div>
 
-          {/* GitHub */}
-          <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Github className="h-5 w-5 text-primary" />
-                🔗 GitHub Repository
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground">
-                Penasaran bagaimana kami build platform ini? Semua kode KIFZLDEV BOT CLOUD ada di GitHub. Silakan fork, star, atau bahkan kontribusi code Anda!
-              </p>
-              <a
-                href="https://github.com/kifzldev/bot-cloud"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-primary/20 hover:bg-primary/30 border border-primary rounded-lg text-primary font-semibold transition"
-                data-testid="button-github"
-              >
-                <Github className="h-4 w-4" />
-                github.com/kifzldev/bot-cloud
-              </a>
-            </CardContent>
-          </Card>
 
           {/* Support Form */}
           <Card className="glassmorphism border-primary/30 hover:border-primary/60 transition">
