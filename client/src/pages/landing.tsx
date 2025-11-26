@@ -191,9 +191,9 @@ export default function Landing() {
               <div className="bg-primary/20 p-3 rounded-lg w-fit">
                 <Zap className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="text-xl font-bold">Deployment Otomatis</h3>
+              <h3 className="text-xl font-bold">⚡ Deployment Otomatis</h3>
               <p className="text-muted-foreground text-sm">
-                Clone repository GitHub dan deploy bot dalam hitungan detik, tanpa perlu konfigurasi manual
+                Tinggal upload, kami yang urus semuanya! Clone repository, setup, dan deploy bot Anda dalam hitungan detik. Tanpa perlu install di server pribadi.
               </p>
             </CardContent>
           </Card>
@@ -203,9 +203,9 @@ export default function Landing() {
               <div className="bg-secondary/20 p-3 rounded-lg w-fit">
                 <Server className="h-6 w-6 text-secondary" />
               </div>
-              <h3 className="text-xl font-bold">Dual Version Bot</h3>
+              <h3 className="text-xl font-bold">🎯 Pilih Bot Anda</h3>
               <p className="text-muted-foreground text-sm">
-                V1 gratis (NodeJS) dan V2 premium (Python) dengan fitur advanced dan resource lebih banyak
+                Mulai dari V1 NodeJS (gratis!), atau upgrade ke V2 Python (premium) dengan fitur lebih banyak dan performa lebih kuat.
               </p>
             </CardContent>
           </Card>
@@ -215,9 +215,9 @@ export default function Landing() {
               <div className="bg-primary/20 p-3 rounded-lg w-fit">
                 <Shield className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="text-xl font-bold">Aman & Terisolasi</h3>
+              <h3 className="text-xl font-bold">🔒 Super Aman</h3>
               <p className="text-muted-foreground text-sm">
-                Setiap bot dijalankan dalam container terisolasi dengan enkripsi end-to-end dan monitoring 24/7
+                Setiap bot Anda terisolasi dengan container terpisah. Enkripsi end-to-end dan monitoring 24/7 memastikan keamanan data Anda.
               </p>
             </CardContent>
           </Card>
@@ -227,9 +227,9 @@ export default function Landing() {
               <div className="bg-primary/20 p-3 rounded-lg w-fit">
                 <Cpu className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="text-xl font-bold">Auto-Restart</h3>
+              <h3 className="text-xl font-bold">🔄 Auto-Restart</h3>
               <p className="text-muted-foreground text-sm">
-                Bot otomatis restart jika crash, dengan tracking PID dan restart count untuk monitoring
+                Bot Anda jatuh? Tenang! Sistem kami otomatis restart dan jalankan ulang. Anda tetap bisa fokus coding.
               </p>
             </CardContent>
           </Card>
@@ -239,9 +239,9 @@ export default function Landing() {
               <div className="bg-secondary/20 p-3 rounded-lg w-fit">
                 <Bot className="h-6 w-6 text-secondary" />
               </div>
-              <h3 className="text-xl font-bold">Dual Auth System</h3>
+              <h3 className="text-xl font-bold">🔐 Login Mudah</h3>
               <p className="text-muted-foreground text-sm">
-                Login dengan Google OAuth atau Email OTP via Telegram untuk keamanan maksimal
+                Pilih: login pakai Google atau Email OTP via Telegram. Dua cara, sama-sama aman dan praktis!
               </p>
             </CardContent>
           </Card>
@@ -251,9 +251,9 @@ export default function Landing() {
               <div className="bg-primary/20 p-3 rounded-lg w-fit">
                 <CheckCircle2 className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="text-xl font-bold">Admin Dashboard</h3>
+              <h3 className="text-xl font-bold">📊 Admin Panel</h3>
               <p className="text-muted-foreground text-sm">
-                Panel admin profesional dengan sidebar navigation untuk kelola user, bot, dan upgrade request
+                Dashboard yang cantik untuk kelola user, monitor bot, dan proses upgrade request. Semua dalam satu tempat yang rapi.
               </p>
             </CardContent>
           </Card>
@@ -263,7 +263,7 @@ export default function Landing() {
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6">
         <div className="container mx-auto text-center text-muted-foreground">
-          <p className="font-mono">KIFZLDEV BOT CLOUD © 2024 - Powered by KIFZLDEV</p>
+          <p className="font-mono">KIFZLDEV BOT CLOUD © 2024 - Dikembangkan dengan ❤️ oleh DEVELOPER KIFZLDEV</p>
         </div>
       </footer>
 

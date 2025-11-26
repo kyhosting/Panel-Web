@@ -110,12 +110,12 @@ export default function Tentang() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground leading-relaxed">
-                KIFZLDEV BOT CLOUD dirancang untuk memberikan solusi hosting bot Telegram yang modern, aman, dan mudah digunakan. Kami percaya bahwa setiap developer harus dapat mendeploy bot mereka tanpa perlu mengelola infrastruktur yang rumit.
+                KIFZLDEV BOT CLOUD dibuat karena kami percaya hosting bot Telegram seharusnya mudah dan aman untuk semua orang. Kami ingin setiap developer bisa fokus bikin bot yang keren, tanpa khawatir soal server dan infrastructure yang rumit.
               </p>
               <div className="bg-primary/10 border-l-4 border-primary p-4 rounded">
-                <p className="text-sm font-semibold text-primary mb-2">Misi Kami</p>
+                <p className="text-sm font-semibold text-primary mb-2">🎯 Misi Kami</p>
                 <p className="text-sm text-muted-foreground">
-                  Menyediakan platform hosting bot Telegram terpercaya dengan interface intuitif, sistem keamanan berlapis, dan dukungan penuh untuk developer Indonesia.
+                  Memberikan platform hosting bot Telegram yang terpercaya, mudah digunakan, super aman, dan didukung penuh oleh DEVELOPER KIFZLDEV untuk komunitas developer Indonesia.
                 </p>
               </div>
             </CardContent>
@@ -163,24 +163,24 @@ export default function Tentang() {
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-muted-foreground">
-                Kami memilih dark mode dengan aksen neon ungu dan cyan karena:
+                DEVELOPER KIFZLDEV memilih dark mode dengan neon ungu & cyan karena beberapa alasan yang keren:
               </p>
               <ul className="space-y-2 text-sm">
                 <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold mt-0.5">▪</span>
-                  <span><strong>Kontras Tinggi:</strong> Memudahkan mata fokus pada konten penting</span>
+                  <span className="text-primary font-bold mt-0.5">✓</span>
+                  <span><strong>Mata Tidak Lelah:</strong> Dark mode lebih nyaman kalau dipakai berjam-jam</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold mt-0.5">▪</span>
-                  <span><strong>Modern & Professional:</strong> Tampilan futuristik cocok untuk developer</span>
+                  <span className="text-secondary font-bold mt-0.5">✓</span>
+                  <span><strong>Kontras Sempurna:</strong> Warna neon menonjol terang di background gelap</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-primary font-bold mt-0.5">▪</span>
-                  <span><strong>Kurangi Mata Lelah:</strong> Dark mode lebih nyaman untuk penggunaan lama</span>
+                  <span className="text-primary font-bold mt-0.5">✓</span>
+                  <span><strong>Vibe Modern & Tech:</strong> Terlihat futuristik dan cocok untuk developer</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-secondary font-bold mt-0.5">▪</span>
-                  <span><strong>Branding Kuat:</strong> Neon ungu (#9b5cff) & cyan (#00eaff) = identitas unik</span>
+                  <span className="text-secondary font-bold mt-0.5">✓</span>
+                  <span><strong>Branding Unik:</strong> Neon ungu & cyan adalah identitas khas KIFZLDEV</span>
                 </li>
               </ul>
             </CardContent>
@@ -253,7 +253,7 @@ export default function Tentang() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6 text-center text-muted-foreground">
-        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2024 - Dibuat dengan ❤️ untuk Developer</p>
+        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2024 - Dibuat dengan ❤️ oleh DEVELOPER KIFZLDEV untuk Developer Indonesia</p>
       </footer>
     </div>
   );

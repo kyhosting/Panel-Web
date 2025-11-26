@@ -251,7 +251,7 @@ export default function Dokumentasi() {
 
       {/* Footer */}
       <footer className="border-t border-border py-8 px-6 text-center text-muted-foreground">
-        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2024 - Dokumentasi Lengkap & Mudah</p>
+        <p className="font-mono text-sm">KIFZLDEV BOT CLOUD © 2024 - Dokumentasi Lengkap oleh DEVELOPER KIFZLDEV</p>
       </footer>
     </div>
   );
