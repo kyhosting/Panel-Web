@@ -107,6 +107,12 @@ class ProcessManager {
       stdio: ["ignore", "pipe", "pipe"],
     });
 
+    // Handle spawn error (e.g., command not found)
+    proc.on("error", (err: any) => {
+      console.error(`[${botId}] Spawn error: ${err.message}`);
+      throw new Error(`Failed to start bot: ${err.message}`);
+    });
+
     // Handle output
     proc.stdout?.on("data", (data) => {
       console.log(`[${botId}] ${data.toString().trim()}`);
