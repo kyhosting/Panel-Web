@@ -180,10 +180,10 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div className="space-y-6">
+      <section className="relative py-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div className="space-y-2">
           {/* Intro */}
-          <div className="text-center space-y-2">
+          <div className="text-center space-y-1">
             <h2 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
               ✨ Kenapa Developer Pilih KIFZLDEV BOT CLOUD?
             </h2>
@@ -193,7 +193,7 @@ export default function Landing() {
           </div>
 
           {/* Main Benefits - Single Column */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             {/* Feature 1 */}
             <div className="flex gap-3 p-3 rounded-lg border border-primary/30 glassmorphism hover:border-primary/60 transition">
               <Zap className="h-6 w-6 text-primary flex-shrink-0 mt-0.5" />
