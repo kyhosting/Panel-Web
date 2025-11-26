@@ -151,15 +151,6 @@ class ProcessManager {
     // Stop existing process if any
     await this.stopBotById(botId);
 
-    // For V2, verify Python dependencies are available
-    if (version === 2) {
-      console.log(`[V2] Verifying Python dependencies for bot ${botId}...`);
-      const verifyResult = await this.verifyPythonDependencies();
-      if (!verifyResult) {
-        console.warn(`[V2] Python dependencies verification failed, but continuing...`);
-      }
-    }
-
     // Determine entry point
     const entryPoints = version === 1 
       ? ["index.js", "main.js", "bot.js", "app.js"]
@@ -177,8 +168,34 @@ class ProcessManager {
       throw new Error(`No entry point found in ${folder}. Available files: ${fs.readdirSync(folder).join(", ")}`);
     }
 
-    const command = version === 1 ? "node" : "python3";
-    const args = [entryPoint];
+    // For V2, create a wrapper script that installs deps then runs bot
+    if (version === 2) {
+      const wrapperScript = `#!/bin/bash
+set -e
+echo "[V2-Wrapper] Installing Python dependencies..."
+python3 -m pip install --upgrade pip -q 2>/dev/null || true
+python3 -m pip install --user python-telegram-bot==20.7 -q 2>/dev/null || true
+python3 -m pip install --user vobject==0.9.6.1 pandas==2.0.3 openpyxl==3.1.2 python-dateutil==2.8.2 -q 2>/dev/null || true
+echo "[V2-Wrapper] Running bot with entry point: ${entryPoint}"
+export BOT_TOKEN="${botToken}"
+export TELEGRAM_BOT_TOKEN="${botToken}"
+python3 "${entryPoint}"
+`;
+      const wrapperPath = path.join(folder, ".bot-wrapper.sh");
+      fs.writeFileSync(wrapperPath, wrapperScript, { mode: 0o755 });
+      console.log(`[V2] Created wrapper script at ${wrapperPath}`);
+    }
+
+    let command: string;
+    let args: string[];
+
+    if (version === 1) {
+      command = "node";
+      args = [entryPoint];
+    } else {
+      command = "bash";
+      args = [".bot-wrapper.sh"];
+    }
 
     console.log(`[${version === 1 ? "V1" : "V2"}] Starting bot ${botId}: ${command} ${args.join(" ")} in ${folder}`);
     console.log(`[${version === 1 ? "V1" : "V2"}] Bot token: ${botToken.slice(0, 10)}...`);
@@ -189,14 +206,6 @@ class ProcessManager {
       BOT_TOKEN: botToken,
       TELEGRAM_BOT_TOKEN: botToken,
     };
-
-    // For V2 bots, ensure Python can find site-packages
-    if (version === 2) {
-      // Add python user site-packages to PYTHONPATH
-      const userSitePackages = `${process.env.HOME}/.local/lib/python3.11/site-packages`;
-      (botEnv as any).PYTHONPATH = userSitePackages + (process.env.PYTHONPATH ? `:${process.env.PYTHONPATH}` : "");
-      console.log(`[V2] PYTHONPATH set to: ${(botEnv as any).PYTHONPATH}`);
-    }
 
     const proc = spawn(command, args, {
       cwd: folder,
