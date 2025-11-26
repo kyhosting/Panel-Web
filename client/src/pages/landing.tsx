@@ -16,6 +16,7 @@ export default function Landing() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loginMenuOpen, setLoginMenuOpen] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [step, setStep] = useState<"email" | "otp">("email");
   const [email, setEmail] = useState("");
@@ -88,35 +89,17 @@ export default function Landing() {
         </button>
       </div>
 
-      {/* Dropdown Menu - Pojok Kiri Atas */}
+      {/* Main Menu Dropdown - Pojok Kiri Atas */}
       {menuOpen && (
-        <div className="fixed top-16 left-4 z-50 w-64 glassmorphism border border-primary/30 rounded-lg shadow-lg overflow-hidden">
+        <div className="fixed top-16 left-4 z-50 w-56 glassmorphism border border-primary/30 rounded-lg shadow-lg overflow-hidden">
           <div className="space-y-2 p-4">
             <Button
-              asChild
+              onClick={() => setLoginMenuOpen(!loginMenuOpen)}
               className="w-full neon-glow-purple justify-start text-base font-semibold"
               size="lg"
-              data-testid="menu-google-login"
+              data-testid="menu-login"
             >
-              <a href="/auth/google">
-                <SiGoogle className="mr-2 h-4 w-4" />
-                Login dengan Google
-              </a>
-            </Button>
-
-            <Button
-              onClick={() => {
-                setShowLoginModal(true);
-                setStep("email");
-                setMenuOpen(false);
-              }}
-              className="w-full neon-glow-cyan border-secondary justify-start text-base font-semibold"
-              variant="outline"
-              size="lg"
-              data-testid="menu-email-login"
-            >
-              <Bot className="mr-2 h-4 w-4" />
-              Login dengan Email
+              Login
             </Button>
 
             <div className="border-t border-primary/20 pt-2 mt-2">
@@ -130,6 +113,41 @@ export default function Landing() {
                 <a href="/admin/login">Admin Portal</a>
               </Button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Login Method Dropdown - Nested */}
+      {loginMenuOpen && (
+        <div className="fixed top-32 left-4 z-50 w-56 glassmorphism border border-secondary/30 rounded-lg shadow-lg overflow-hidden">
+          <div className="space-y-2 p-4">
+            <Button
+              asChild
+              className="w-full neon-glow-purple justify-start text-base font-semibold"
+              size="lg"
+              data-testid="login-google"
+            >
+              <a href="/auth/google">
+                <SiGoogle className="mr-2 h-4 w-4" />
+                Login dengan Google
+              </a>
+            </Button>
+
+            <Button
+              onClick={() => {
+                setShowLoginModal(true);
+                setStep("email");
+                setMenuOpen(false);
+                setLoginMenuOpen(false);
+              }}
+              className="w-full neon-glow-cyan border-secondary justify-start text-base font-semibold"
+              variant="outline"
+              size="lg"
+              data-testid="login-email"
+            >
+              <Bot className="mr-2 h-4 w-4" />
+              Login dengan Email
+            </Button>
           </div>
         </div>
       )}
