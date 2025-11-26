@@ -180,107 +180,95 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section className="relative py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-        <div className="space-y-16">
+      <section className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div className="space-y-8">
           {/* Intro */}
-          <div className="text-center space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
               ✨ Kenapa Developer Pilih KIFZLDEV BOT CLOUD?
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
               Kami bikin semua hal yang biasanya bikin stress jadi super mudah. Deployment, security, monitoring - semuanya sudah kami handle untuk Anda.
             </p>
           </div>
 
-          {/* Main Benefits */}
-          <div className="space-y-12">
+          {/* Main Benefits - Grid */}
+          <div className="grid md:grid-cols-2 gap-4">
             {/* Feature 1 */}
-            <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="flex-shrink-0">
-                <div className="bg-primary/20 p-4 rounded-lg">
-                  <Zap className="h-8 w-8 text-primary" />
+            <div className="p-4 rounded-lg border border-primary/30 glassmorphism">
+              <div className="flex gap-3 items-start">
+                <Zap className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-sm mb-1">Deploy Bot dalam Detik, Bukan Jam</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Cukup klik "Buat Bot", masukkan token, dan deploy otomatis. Repository di-clone, dependencies ter-install, bot jalan. Detik, bukan jam.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-3">Deploy Bot dalam Detik, Bukan Jam</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  Bagian tersulit dari hosting bot adalah setup infrastruktur. Tapi di sini? Cukup klik "Buat Bot", masukkan token Anda, dan langsung deploy. Repository Anda otomatis di-clone, dependencies ter-install, dan bot mulai jalan. Semuanya terjadi dalam hitungan detik, bukan jam atau hari. Anda bisa fokus ke fitur bot yang benar-benar penting.
-                </p>
               </div>
             </div>
 
             {/* Feature 2 */}
-            <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="flex-shrink-0">
-                <div className="bg-secondary/20 p-4 rounded-lg">
-                  <Server className="h-8 w-8 text-secondary" />
+            <div className="p-4 rounded-lg border border-secondary/30 glassmorphism">
+              <div className="flex gap-3 items-start">
+                <Server className="h-5 w-5 text-secondary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-sm mb-1">Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    V1 gratis sudah powerful. Bot berkembang? Upgrade ke V2 Python. Tinggal request, kami approve, selesai. Fleksibel sesuai kebutuhan.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-3">Mulai Gratis, Upgrade Kapan Dibutuhkan</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  Versi V1 gratis dengan NodeJS sudah cukup powerful untuk kebanyakan bot. Tapi kalau bot Anda berkembang dan butuh performa lebih? Tinggal upgrade ke V2 dengan Python yang lebih advanced. Tidak perlu beli server baru atau setup ulang. Cukup request upgrade, kami approve, selesai. Fleksibel sesuai kebutuhan Anda yang berubah seiring waktu.
-                </p>
               </div>
             </div>
 
             {/* Feature 3 */}
-            <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="flex-shrink-0">
-                <div className="bg-primary/20 p-4 rounded-lg">
-                  <Shield className="h-8 w-8 text-primary" />
+            <div className="p-4 rounded-lg border border-primary/30 glassmorphism">
+              <div className="flex gap-3 items-start">
+                <Shield className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-sm mb-1">Security Bukan Sekedar Fitur, Tapi Standar</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Bot terisolasi di container terpisah. Enkripsi end-to-end, password di-hash enterprise, monitoring 24/7. Sudah aman dari awal.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-3">Security Bukan Sekedar Fitur, Tapi Standar</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  Setiap bot Anda berjalan di container yang terisolasi - artinya bot Anda tidak bakal crash karena bot orang lain, dan sebaliknya. Semua data dienkripsi end-to-end, password di-hash dengan standar enterprise, dan monitoring 24/7 untuk deteksi ancaman. Anda tidak perlu setup security config yang rumit. Semuanya sudah aman dari awal.
-                </p>
               </div>
             </div>
 
             {/* Feature 4 */}
-            <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="flex-shrink-0">
-                <div className="bg-secondary/20 p-4 rounded-lg">
-                  <Cpu className="h-8 w-8 text-secondary" />
+            <div className="p-4 rounded-lg border border-secondary/30 glassmorphism">
+              <div className="flex gap-3 items-start">
+                <Cpu className="h-5 w-5 text-secondary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-sm mb-1">Bot Crash? Auto-Restart dalam Detik</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Bot crash, sistem auto-detect dan restart. Anda fokus, bot tetap running. Dashboard selalu ada untuk cek history dan error log.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-3">Bot Crash? Kami Auto-Restart Tanpa Notif Panjang</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  Masalah umum dari hosting bot adalah downtime. Bot crash, terus stuck offline hingga Anda sadar. Nah, di sini sistem kami otomatis detect dan restart bot dalam beberapa detik. Anda tetap fokus, bot tetap running. Cek dashboard kapan saja untuk lihat history dan error log kalau penasaran apa yang terjadi.
-                </p>
               </div>
             </div>
 
             {/* Feature 5 */}
-            <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="flex-shrink-0">
-                <div className="bg-primary/20 p-4 rounded-lg">
-                  <Bot className="h-8 w-8 text-primary" />
+            <div className="p-4 rounded-lg border border-primary/30 glassmorphism">
+              <div className="flex gap-3 items-start">
+                <Bot className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-sm mb-1">Login Mudah dengan Dua Pilihan Aman</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Pakai Google atau Email + OTP via Telegram. Keduanya super cepat, aman, dan tidak perlu hafal password rumit. Pilih yang cocok.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-3">Login Itu Harus Mudah, Bukan Ribet</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  Dua pilihan login yang sama-sama aman. Pakai Google - langsung bisa masuk tanpa setup password baru. Atau pakai Email + OTP via Telegram - kode 6 digit yang langsung masuk ke Telegram Anda. Pilih yang paling cocok. Keduanya super cepat dan aman, tanpa perlu hafal password yang rumit.
-                </p>
               </div>
             </div>
 
             {/* Feature 6 */}
-            <div className="flex flex-col sm:flex-row gap-6 items-start">
-              <div className="flex-shrink-0">
-                <div className="bg-secondary/20 p-4 rounded-lg">
-                  <CheckCircle2 className="h-8 w-8 text-secondary" />
+            <div className="p-4 rounded-lg border border-secondary/30 glassmorphism">
+              <div className="flex gap-3 items-start">
+                <CheckCircle2 className="h-5 w-5 text-secondary flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-semibold text-sm mb-1">Dashboard Simpel, Semua yang Perlu Ada</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Daftar bot, start/stop/restart, log debugging, monitoring performa. Satu tempat rapi dan intuitif. Bahkan pemula langsung paham.
+                  </p>
                 </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-3">Dashboard yang Simpel, Bukan Kompleks</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  Tidak ada fitur yang tidak berguna atau interface yang bikin bingung. Dashboard kami punya semua yang Anda butuh: daftar bot dengan status real-time, kontrol start/stop/restart, log untuk debugging, dan monitoring performa. Semuanya dalam satu tempat yang rapi dan intuitif. Bahkan orang yang pertama kali pakai platform pun langsung mengerti.
-                </p>
               </div>
             </div>
           </div>
