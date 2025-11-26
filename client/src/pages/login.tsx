@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
@@ -9,8 +9,14 @@ import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { SiGoogle } from "react-icons/si";
-import { Bot, Info, Shield, Zap, Lock, BarChart3, GitBranch, Cpu } from "lucide-react";
+import { Bot, Info, Shield, Zap, Lock, BarChart3, GitBranch, Cpu, Menu } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
 
 export default function Login() {
   const [, setLocation] = useLocation();
@@ -72,63 +78,108 @@ export default function Login() {
       <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-secondary/10 opacity-50" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(155,92,255,0.08),transparent_70%)]" />
 
-      {/* Left Sidebar - Features */}
-      <div className="fixed left-0 top-0 w-64 h-screen border-r border-primary/20 bg-card/30 backdrop-blur-sm p-8 flex flex-col justify-between overflow-hidden hidden lg:flex">
-        <div className="space-y-8">
-          <h2 className="text-xl font-bold text-primary flex items-center gap-2">
-            <Shield className="h-5 w-5" />
-            Fitur Unggulan
-          </h2>
+      {/* Header dengan Hamburger Menu */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-background/80 to-transparent backdrop-blur-sm border-b border-primary/10 p-4">
+        <div className="flex items-center justify-between max-w-7xl mx-auto">
+          <div className="flex items-center gap-2">
+            <div className="bg-primary/20 p-2 rounded-lg">
+              <Bot className="h-5 w-5 text-primary" />
+            </div>
+            <span className="font-bold text-sm text-primary">KIFZLDEV</span>
+          </div>
+
+          <DropdownMenu>
+            <button
+              className="p-2 hover:bg-primary/10 rounded-lg transition text-muted-foreground hover:text-primary"
+              data-testid="button-menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <DropdownMenuContent align="end" className="glassmorphism border-primary/30 w-48">
+              <DropdownMenuItem
+                asChild
+                className="cursor-pointer"
+                data-testid="menu-item-google"
+              >
+                <a href="/auth/google" className="flex items-center gap-2 py-2 px-4">
+                  <SiGoogle className="h-4 w-4" />
+                  <span>Login dengan Google</span>
+                </a>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  setShowLoginModal(true);
+                  setStep("email");
+                }}
+                className="cursor-pointer"
+                data-testid="menu-item-email"
+              >
+                <Bot className="h-4 w-4 mr-2" />
+                <span>Login dengan Email</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="bg-primary/20" />
+              <DropdownMenuItem asChild className="cursor-pointer">
+                <a href="/admin/login" className="text-muted-foreground text-xs py-2 px-4">
+                  Admin Portal
+                </a>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <div className="min-h-screen flex flex-col lg:flex-row items-center justify-center p-6 pt-24">
+        {/* Left Sidebar - Features */}
+        <div className="w-full lg:w-64 lg:pr-12 space-y-8 mb-12 lg:mb-0">
           <div className="space-y-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-secondary">
-                <Zap className="h-4 w-4" />
-                <span className="font-semibold text-sm">Deployment Otomatis</span>
+            <h2 className="text-xl font-bold text-primary flex items-center gap-2">
+              <Shield className="h-5 w-5" />
+              Fitur Unggulan
+            </h2>
+            <div className="space-y-6">
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-secondary">
+                  <Zap className="h-4 w-4" />
+                  <span className="font-semibold text-sm">Deployment Otomatis</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">Clone, konfigurasi, dan jalankan bot tanpa setup manual</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Clone, konfigurasi, dan jalankan bot tanpa setup manual</p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-secondary">
-                <GitBranch className="h-4 w-4" />
-                <span className="font-semibold text-sm">Dukungan Dual Version</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-secondary">
+                  <GitBranch className="h-4 w-4" />
+                  <span className="font-semibold text-sm">Dukungan Dual Version</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">Mulai dari V1 NodeJS gratis, upgrade ke V2 Python premium</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Mulai dari V1 NodeJS gratis, upgrade ke V2 Python premium</p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-secondary">
-                <Cpu className="h-4 w-4" />
-                <span className="font-semibold text-sm">Auto-Restart</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-secondary">
+                  <Cpu className="h-4 w-4" />
+                  <span className="font-semibold text-sm">Auto-Restart</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">Bot otomatis restart jika terjadi error</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Bot otomatis restart jika terjadi error</p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-secondary">
-                <Lock className="h-4 w-4" />
-                <span className="font-semibold text-sm">Aman & Terpercaya</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-secondary">
+                  <Lock className="h-4 w-4" />
+                  <span className="font-semibold text-sm">Aman & Terpercaya</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">Autentikasi OAuth + OTP via Telegram</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Autentikasi OAuth + OTP via Telegram</p>
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-secondary">
-                <BarChart3 className="h-4 w-4" />
-                <span className="font-semibold text-sm">Kontrol Penuh</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 text-secondary">
+                  <BarChart3 className="h-4 w-4" />
+                  <span className="font-semibold text-sm">Kontrol Penuh</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">Kelola, pantau, dan kontrol semua bot dengan mudah</p>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">Kelola, pantau, dan kontrol semua bot dengan mudah</p>
             </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border">
-          <p className="text-xs text-muted-foreground text-center">
-            Hosting bot Telegram terpercaya di Indonesia
-          </p>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="min-h-screen flex items-center justify-center p-6 lg:ml-64">
+        {/* Center Content */}
         <div className="w-full max-w-2xl space-y-12 relative z-10">
-          {/* Header */}
+          {/* Hero Title */}
           <div className="text-center space-y-6">
             <div className="inline-block">
               <div className="text-5xl md:text-6xl font-black bg-gradient-to-r from-primary via-primary to-secondary bg-clip-text text-transparent drop-shadow-lg">
@@ -138,41 +189,13 @@ export default function Login() {
                 CLOUD
               </div>
             </div>
-            <p className="text-lg md:text-xl text-muted-foreground font-light">
-              Platform hosting bot Telegram dengan deployment otomatis V1 NodeJS dan V2 Python
+            <p className="text-lg md:text-xl text-muted-foreground font-light max-w-xl mx-auto">
+              Platform hosting bot Telegram dengan deployment otomatis V1 NodeJS dan V2 Python, serta fitur manajemen canggih
             </p>
           </div>
 
-          {/* Login Buttons */}
-          <div className="grid md:grid-cols-2 gap-4 max-w-lg mx-auto">
-            <Button
-              asChild
-              size="lg"
-              className="neon-glow-purple h-14 text-base font-semibold"
-              data-testid="button-google-oauth"
-            >
-              <a href="/auth/google">
-                <SiGoogle className="mr-2 h-5 w-5" />
-                Login Google
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => {
-                setShowLoginModal(true);
-                setStep("email");
-              }}
-              className="neon-glow-cyan border-secondary h-14 text-base font-semibold hover:bg-secondary/10"
-              data-testid="button-email-login"
-            >
-              <Bot className="mr-2 h-5 w-5" />
-              Login Email
-            </Button>
-          </div>
-
           {/* Features Grid */}
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6">
             <Card className="glassmorphism border-primary/30 hover-elevate group">
               <CardContent className="p-6 text-center space-y-4">
                 <div className="flex justify-center">
@@ -202,13 +225,10 @@ export default function Login() {
             </Card>
           </div>
 
-          {/* Admin Login Link */}
-          <div className="text-center pt-4">
-            <p className="text-sm text-muted-foreground">
-              Admin?{" "}
-              <a href="/admin/login" className="text-primary hover:text-primary/80 font-semibold transition">
-                Login di sini
-              </a>
+          {/* Call to Action */}
+          <div className="text-center pt-8">
+            <p className="text-muted-foreground">
+              Klik tombol menu <span className="text-primary font-semibold">⋯</span> di atas untuk mulai login
             </p>
           </div>
         </div>
@@ -218,16 +238,16 @@ export default function Login() {
       {showLoginModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <Card className="glassmorphism w-full max-w-md border-primary/30">
-            <CardHeader className="flex flex-row items-center justify-between pb-3">
+            <div className="flex items-center justify-between p-6 border-b border-primary/20">
               <div>
-                <CardTitle className="text-2xl">
+                <h2 className="text-2xl font-bold">
                   {step === "email" ? "Login dengan Email" : "Verifikasi OTP"}
-                </CardTitle>
-                <CardDescription>
+                </h2>
+                <p className="text-sm text-muted-foreground">
                   {step === "email"
                     ? "Masukkan email dan ID Telegram Anda"
                     : "Masukkan kode 6 digit dari Telegram"}
-                </CardDescription>
+                </p>
               </div>
               <button
                 onClick={() => {
@@ -242,9 +262,9 @@ export default function Login() {
               >
                 ✕
               </button>
-            </CardHeader>
+            </div>
 
-            <CardContent className="space-y-6">
+            <CardContent className="space-y-6 p-6">
               {step === "email" ? (
                 <form onSubmit={handleRequestOtp} className="space-y-4">
                   <div className="space-y-2">
