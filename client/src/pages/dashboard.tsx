@@ -337,6 +337,13 @@ function DashboardContent() {
   const activeBots = bots?.filter(b => b.status === "running").length || 0;
   const totalBots = bots?.length || 0;
 
+  const copyUserId = () => {
+    if (user?.id) {
+      navigator.clipboard.writeText(user.id);
+      toast({ title: "✓ Copied", description: "User ID copied to clipboard" });
+    }
+  };
+
   return (
     <div className="flex-1 p-6 space-y-6 overflow-auto">
       {/* Header */}
@@ -349,6 +356,32 @@ function DashboardContent() {
         </div>
         <AddBotDialog isPremium={user?.premium || false} />
       </div>
+
+      {/* User ID Card - For Premium Upgrade */}
+      {!userLoading && user && (
+        <Card className="glassmorphism border-secondary/30 bg-gradient-to-r from-secondary/10 to-primary/10">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-sm text-muted-foreground font-medium mb-2">ID Pengguna Anda</p>
+                <p className="text-xs text-muted-foreground mb-3">Berikan ID ini ke admin untuk upgrade ke Premium V2</p>
+                <code className="block font-mono text-sm bg-background/50 p-3 rounded border border-border text-primary font-semibold break-all">
+                  {user.id}
+                </code>
+              </div>
+              <Button 
+                size="icon" 
+                className="neon-glow-purple h-12 w-12 flex-shrink-0"
+                onClick={copyUserId}
+                data-testid="button-copy-user-id"
+                title="Copy User ID"
+              >
+                <Copy className="h-5 w-5" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
